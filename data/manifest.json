@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "1.0.0",
+  "sources": [
+    {
+      "id": "motc-highway-11507",
+      "edition": "11507",
+      "region": "TW",
+      "network": "highway",
+      "title": "公路路線設計規範",
+      "issuer": "交通部",
+      "issuedAt": "2026-07-28",
+      "effectiveAt": "2026-07-28",
+      "notice": "交綜（一）字第11586004125號",
+      "landingUrl": "https://www.motc.gov.tw/ch/app/data/view?id=740&module=divpubreg&serno=440",
+      "gazetteUrl": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032137/ch06/type1/gov50/num16/Eg.htm",
+      "pdfUrl": "https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032137/ch06/type1/gov50/num16/images/Eg01.pdf",
+      "pdfPageCount": 93,
+      "sha256": "aa9ac6a5f2daf7c06dc408443ef16a489647ec55601a267b1cafe63d82b34d2f",
+      "applicability": "我國新建公路依規範辦理；既有公路改善、拓寬宜依規範辦理。各案依原文及主管機關適用規定判定。"
+    }
+  ],
+  "datasets": [
+    {
+      "edition": "motc-highway-11507",
+      "topic": "horizontal",
+      "path": "data/tw/highway/11507/horizontal.json"
+    },
+    {
+      "edition": "motc-highway-11507",
+      "topic": "superelevation",
+      "path": "data/tw/highway/11507/superelevation.json"
+    },
+    {
+      "edition": "motc-highway-11507",
+      "topic": "vertical",
+      "path": "data/tw/highway/11507/vertical.json"
+    },
+    {
+      "edition": "motc-highway-11507",
+      "topic": "ramp",
+      "path": "data/tw/highway/11507/ramp.json"
+    },
+    {
+      "edition": "motc-highway-11507",
+      "topic": "cross-section",
+      "path": "data/tw/highway/11507/cross-section.json"
+    }
+  ]
+}

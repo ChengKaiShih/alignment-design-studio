@@ -1,0 +1,1079 @@
+{
+  "schemaVersion": "1.0.0",
+  "network": "highway",
+  "edition": "motc-highway-11507",
+  "topic": "horizontal",
+  "tables": [
+    {
+      "id": "h.speed-min",
+      "title": "公路等級與最低設計速率",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "1.4",
+        "printedPages": [
+          "1-4"
+        ],
+        "pdfPages": [
+          8
+        ],
+        "reference": "表 1.4.1（速率欄）"
+      },
+      "condition": "按公路等級及地域特性，六級路無市區列。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "grade",
+          "label": "公路等級",
+          "unit": "1",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "zone",
+          "label": "地域特性",
+          "unit": "1",
+          "role": "key",
+          "kind": "text"
+        },
+        {
+          "key": "VdMin",
+          "label": "最低設計速率",
+          "unit": "km/h",
+          "role": "required",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          1,
+          "rural-plain",
+          120
+        ],
+        [
+          1,
+          "rural-hilly",
+          100
+        ],
+        [
+          1,
+          "rural-mountain",
+          80
+        ],
+        [
+          1,
+          "urban",
+          80
+        ],
+        [
+          2,
+          "rural-plain",
+          100
+        ],
+        [
+          2,
+          "rural-hilly",
+          80
+        ],
+        [
+          2,
+          "rural-mountain",
+          60
+        ],
+        [
+          2,
+          "urban",
+          60
+        ],
+        [
+          3,
+          "rural-plain",
+          80
+        ],
+        [
+          3,
+          "rural-hilly",
+          60
+        ],
+        [
+          3,
+          "rural-mountain",
+          50
+        ],
+        [
+          3,
+          "urban",
+          60
+        ],
+        [
+          4,
+          "rural-plain",
+          60
+        ],
+        [
+          4,
+          "rural-hilly",
+          50
+        ],
+        [
+          4,
+          "rural-mountain",
+          40
+        ],
+        [
+          4,
+          "urban",
+          50
+        ],
+        [
+          5,
+          "rural-plain",
+          50
+        ],
+        [
+          5,
+          "rural-hilly",
+          40
+        ],
+        [
+          5,
+          "rural-mountain",
+          30
+        ],
+        [
+          5,
+          "urban",
+          40
+        ],
+        [
+          6,
+          "rural-plain",
+          40
+        ],
+        [
+          6,
+          "rural-hilly",
+          30
+        ],
+        [
+          6,
+          "rural-mountain",
+          20
+        ]
+      ],
+      "notes": [
+        "五級路鄉區山嶺區另見 h.speed-min-exception。公路功能與行政分類對照見原表。"
+      ]
+    },
+    {
+      "id": "h.rmin",
+      "title": "平曲線最小半徑",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.4",
+        "printedPages": [
+          "3-5"
+        ],
+        "pdfPages": [
+          32
+        ],
+        "reference": "表 3.4"
+      },
+      "condition": "按設計速率與最大超高率。另須符合 §3.5.1 區位及氣候。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "RminE4",
+          "label": "emax=4% 時 Rmin",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "RminE6",
+          "label": "emax=6% 時 Rmin",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "RminE8",
+          "label": "emax=8% 時 Rmin",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "RminE10",
+          "label": "emax=10% 時 Rmin",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          "—",
+          700,
+          620,
+          560
+        ],
+        [
+          110,
+          "—",
+          560,
+          500,
+          450
+        ],
+        [
+          100,
+          "—",
+          440,
+          390,
+          360
+        ],
+        [
+          90,
+          380,
+          340,
+          300,
+          280
+        ],
+        [
+          80,
+          280,
+          250,
+          230,
+          210
+        ],
+        [
+          70,
+          210,
+          190,
+          170,
+          160
+        ],
+        [
+          60,
+          150,
+          140,
+          120,
+          110
+        ],
+        [
+          50,
+          100,
+          90,
+          80,
+          75
+        ],
+        [
+          40,
+          60,
+          55,
+          50,
+          45
+        ],
+        [
+          30,
+          35,
+          30,
+          30,
+          25
+        ],
+        [
+          25,
+          25,
+          20,
+          20,
+          20
+        ],
+        [
+          20,
+          15,
+          15,
+          10,
+          10
+        ]
+      ]
+    },
+    {
+      "id": "h.rs",
+      "title": "免設緩和曲線半徑",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.6.2",
+        "printedPages": [
+          "3-15"
+        ],
+        "pdfPages": [
+          42
+        ],
+        "reference": "表 3.6.2"
+      },
+      "condition": "使用半徑條件時，實際 R 須嚴格大於選用 Rs。一般情況宜採建議值。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "RsMin",
+          "label": "容許最小值",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "RsRec",
+          "label": "建議值",
+          "unit": "m",
+          "role": "recommended",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          2100,
+          4200
+        ],
+        [
+          110,
+          1750,
+          3500
+        ],
+        [
+          100,
+          1450,
+          2900
+        ],
+        [
+          90,
+          1200,
+          2400
+        ],
+        [
+          80,
+          950,
+          1900
+        ],
+        [
+          70,
+          700,
+          1400
+        ],
+        [
+          60,
+          500,
+          1000
+        ],
+        [
+          50,
+          360,
+          720
+        ],
+        [
+          40,
+          230,
+          460
+        ],
+        [
+          30,
+          130,
+          260
+        ],
+        [
+          25,
+          90,
+          180
+        ],
+        [
+          20,
+          60,
+          120
+        ]
+      ]
+    },
+    {
+      "id": "h.ls-appendix",
+      "title": "附錄明細表最短緩和曲線長度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.6.1",
+        "printedPages": [
+          "附錄二之1"
+        ],
+        "pdfPages": [
+          81
+        ],
+        "reference": "附錄二 Ls 欄及註 4"
+      },
+      "condition": "附錄值以 emax=8%，R=Rmin 計算。個案仍須按 §3.6.1 納入 Le。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "LsMin",
+          "label": "容許最小值",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "LsRec",
+          "label": "建議值",
+          "unit": "m",
+          "role": "recommended",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          120,
+          150
+        ],
+        [
+          110,
+          105,
+          135
+        ],
+        [
+          100,
+          90,
+          120
+        ],
+        [
+          90,
+          80,
+          110
+        ],
+        [
+          80,
+          70,
+          95
+        ],
+        [
+          70,
+          60,
+          80
+        ],
+        [
+          60,
+          50,
+          70
+        ],
+        [
+          50,
+          40,
+          60
+        ],
+        [
+          40,
+          30,
+          45
+        ],
+        [
+          30,
+          25,
+          30
+        ],
+        [
+          25,
+          20,
+          25
+        ],
+        [
+          20,
+          15,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "h.same-direction",
+      "title": "同向曲線最短長度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.8.1",
+        "printedPages": [
+          "3-16"
+        ],
+        "pdfPages": [
+          43
+        ],
+        "reference": "表 3.8.1.1"
+      },
+      "condition": "單曲線、單曲線加緩和曲線或複曲線總長 ΣLc+ΣLs。反向曲線分兩組各自檢查。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "lengthMin",
+          "label": "容許最小值",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "lengthRecThetaGe6",
+          "label": "θ≥6° 的建議值",
+          "unit": "m",
+          "role": "recommended",
+          "kind": "number"
+        },
+        {
+          "key": "lengthRecThetaLt6Numerator",
+          "label": "θ<6° 的建議式分子 N",
+          "unit": "m*deg",
+          "role": "recommended",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          165,
+          330,
+          4000
+        ],
+        [
+          110,
+          150,
+          300,
+          3600
+        ],
+        [
+          100,
+          140,
+          280,
+          3300
+        ],
+        [
+          90,
+          125,
+          250,
+          3000
+        ],
+        [
+          80,
+          110,
+          220,
+          2700
+        ],
+        [
+          70,
+          100,
+          200,
+          2400
+        ],
+        [
+          60,
+          85,
+          170,
+          2000
+        ],
+        [
+          50,
+          70,
+          140,
+          1700
+        ],
+        [
+          40,
+          55,
+          110,
+          1300
+        ],
+        [
+          30,
+          40,
+          80,
+          1000
+        ],
+        [
+          25,
+          35,
+          70,
+          800
+        ],
+        [
+          20,
+          25,
+          50,
+          600
+        ]
+      ]
+    },
+    {
+      "id": "h.compound-arc",
+      "title": "複曲線各圓曲線段最短長度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.8.1",
+        "printedPages": [
+          "3-17"
+        ],
+        "pdfPages": [
+          44
+        ],
+        "reference": "表 3.8.1.2"
+      },
+      "condition": "複曲線內每一圓曲線段，另須符合總長條件。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "LcMin",
+          "label": "各段 Lc 最短長度",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          65
+        ],
+        [
+          110,
+          60
+        ],
+        [
+          100,
+          55
+        ],
+        [
+          90,
+          50
+        ],
+        [
+          80,
+          45
+        ],
+        [
+          70,
+          40
+        ],
+        [
+          60,
+          35
+        ],
+        [
+          50,
+          30
+        ],
+        [
+          40,
+          25
+        ],
+        [
+          30,
+          20
+        ],
+        [
+          25,
+          15
+        ],
+        [
+          20,
+          10
+        ]
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "h.speed-min-exception",
+      "title": "五級路山嶺區最低速率例外",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "1.4",
+        "printedPages": [
+          "1-4"
+        ],
+        "pdfPages": [
+          8
+        ],
+        "reference": "表 1.4.1 註一"
+      },
+      "condition": "五級路鄉區山嶺區，按 30 km/h 設計將劇烈衝擊環境或大幅增加經費",
+      "classification": "exception",
+      "statement": "得採用所列最低設計速率。",
+      "values": [
+        {
+          "symbol": "VdMin",
+          "value": 20,
+          "unit": "km/h",
+          "operator": ">="
+        }
+      ]
+    },
+    {
+      "id": "h.spiral-radius-waiver",
+      "title": "免設緩和曲線之半徑條件",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.6.2",
+        "printedPages": [
+          "3-14",
+          "3-15"
+        ],
+        "pdfPages": [
+          41,
+          42
+        ],
+        "reference": "§3.6.2"
+      },
+      "condition": "設計速率在表 3.6.2 有列值",
+      "classification": "exception",
+      "statement": "R > Rs 時得免設，一般情況宜用建議 Rs。",
+      "relatedTables": [
+        "h.rs"
+      ]
+    },
+    {
+      "id": "h.spiral-low-speed-waiver",
+      "title": "免設緩和曲線之低速例外",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.6.2",
+        "printedPages": [
+          "3-14"
+        ],
+        "pdfPages": [
+          41
+        ],
+        "reference": "§3.6.2"
+      },
+      "condition": "Vd ≤ 40 km/h，且受地形或其他特殊限制",
+      "classification": "exception",
+      "statement": "得免設緩和曲線。",
+      "values": [
+        {
+          "symbol": "Vd",
+          "value": 40,
+          "unit": "km/h",
+          "operator": "<="
+        }
+      ]
+    },
+    {
+      "id": "h.spiral-compound-waiver",
+      "title": "複曲線之緩和曲線例外",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.6.2",
+        "printedPages": [
+          "3-14",
+          "3-15"
+        ],
+        "pdfPages": [
+          41,
+          42
+        ],
+        "reference": "§3.6.2"
+      },
+      "condition": "符合 §3.7.1",
+      "classification": "exception",
+      "statement": "得免設緩和曲線。"
+    },
+    {
+      "id": "h.compound-high",
+      "title": "複曲線相鄰半徑比（高速）",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.7.1",
+        "printedPages": [
+          "3-15"
+        ],
+        "pdfPages": [
+          42
+        ],
+        "reference": "§3.7.1"
+      },
+      "condition": "複曲線，Vd ≥ 80 km/h",
+      "classification": "required",
+      "statement": "以大半徑 ÷ 小半徑檢查。",
+      "values": [
+        {
+          "symbol": "radiusRatio",
+          "value": 1.5,
+          "unit": "ratio",
+          "operator": "<",
+          "toolDecision": {
+            "operator": "<=",
+            "source": {
+              "sourceId": "motc-highway-11507",
+              "clause": "3.7.1",
+              "printedPages": [
+                "附錄二之1"
+              ],
+              "pdfPages": [
+                81
+              ],
+              "reference": "附錄二 複曲線半徑比摘要"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h.compound-mid",
+      "title": "複曲線相鄰半徑比（中低速）",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.7.1",
+        "printedPages": [
+          "3-15"
+        ],
+        "pdfPages": [
+          42
+        ],
+        "reference": "§3.7.1"
+      },
+      "condition": "複曲線，40 ≤ Vd < 80 km/h",
+      "classification": "required",
+      "statement": "以大半徑 ÷ 小半徑檢查。",
+      "values": [
+        {
+          "symbol": "radiusRatio",
+          "value": 2,
+          "unit": "ratio",
+          "operator": "<",
+          "toolDecision": {
+            "operator": "<=",
+            "source": {
+              "sourceId": "motc-highway-11507",
+              "clause": "3.7.1",
+              "printedPages": [
+                "附錄二之1"
+              ],
+              "pdfPages": [
+                81
+              ],
+              "reference": "附錄二 複曲線半徑比摘要"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "h.compound-placement",
+      "title": "複曲線配置",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.7.1",
+        "printedPages": [
+          "3-15"
+        ],
+        "pdfPages": [
+          42
+        ],
+        "reference": "§3.7.1"
+      },
+      "condition": "一、二級公路；或 Vd > 40 km/h 且不符 §3.7.1 與 §3.6.2",
+      "classification": "conditional",
+      "statement": "一、二級路原則避免複曲線。Vd>40 且不符所列條件時，兩圓曲線間須設緩和曲線。"
+    },
+    {
+      "id": "h.reverse-placement",
+      "title": "反向曲線配置",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.7.2",
+        "printedPages": [
+          "3-15",
+          "3-16"
+        ],
+        "pdfPages": [
+          42,
+          43
+        ],
+        "reference": "§3.7.2"
+      },
+      "condition": "反向曲線",
+      "classification": "conditional",
+      "statement": "一、二級路應設緩和曲線。符合 §3.6.2 且免設者，宜依超高變化需求加設直線漸變段。"
+    }
+  ],
+  "formulas": [
+    {
+      "id": "h.ls",
+      "title": "最短緩和曲線包絡",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.6.1",
+        "printedPages": [
+          "3-14"
+        ],
+        "pdfPages": [
+          41
+        ],
+        "reference": "§3.6.1"
+      },
+      "condition": "須設緩和曲線，且 R、J 為正數。",
+      "classification": "required",
+      "expression": "LsMin = max(Vd^3/(47*J*R), LeMin)",
+      "output": {
+        "symbol": "LsMin",
+        "unit": "m",
+        "meaning": "最短緩和曲線長度"
+      },
+      "inputs": [
+        {
+          "symbol": "Vd",
+          "unit": "km/h",
+          "meaning": "設計速率"
+        },
+        {
+          "symbol": "R",
+          "unit": "m",
+          "meaning": "平曲線半徑"
+        },
+        {
+          "symbol": "J",
+          "unit": "m/s^3",
+          "meaning": "向心加速度變化率"
+        },
+        {
+          "symbol": "LeMin",
+          "unit": "m",
+          "meaning": "§3.5.5 超高漸變需求"
+        }
+      ],
+      "relatedTables": [
+        "s.gr"
+      ]
+    },
+    {
+      "id": "h.j-rec",
+      "title": "向心加速度變化率",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.6.1",
+        "printedPages": [
+          "3-14"
+        ],
+        "pdfPages": [
+          41
+        ],
+        "reference": "§3.6.1"
+      },
+      "condition": "依設計速率選用 J。",
+      "classification": "recommended",
+      "expression": "J = 0.7 - Vd/400",
+      "output": {
+        "symbol": "J",
+        "unit": "m/s^3",
+        "meaning": "向心加速度變化率"
+      },
+      "inputs": [
+        {
+          "symbol": "Vd",
+          "unit": "km/h",
+          "meaning": "設計速率"
+        }
+      ]
+    },
+    {
+      "id": "h.j-max",
+      "title": "向心加速度變化率",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.6.1",
+        "printedPages": [
+          "3-14"
+        ],
+        "pdfPages": [
+          41
+        ],
+        "reference": "§3.6.1"
+      },
+      "condition": "依設計速率選用 J。",
+      "classification": "required",
+      "expression": "J = 1.1 - Vd/200",
+      "output": {
+        "symbol": "J",
+        "unit": "m/s^3",
+        "meaning": "向心加速度變化率"
+      },
+      "inputs": [
+        {
+          "symbol": "Vd",
+          "unit": "km/h",
+          "meaning": "設計速率"
+        }
+      ]
+    },
+    {
+      "id": "h.small-angle",
+      "title": "小交角同向曲線建議最短長度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.8.1",
+        "printedPages": [
+          "3-16"
+        ],
+        "pdfPages": [
+          43
+        ],
+        "reference": "表 3.8.1.1"
+      },
+      "condition": "切線交角 θ<6°，θ 使用度數。",
+      "classification": "recommended",
+      "expression": "lengthRec = N/(theta + 6)",
+      "output": {
+        "symbol": "lengthRec",
+        "unit": "m",
+        "meaning": "建議最短長度"
+      },
+      "inputs": [
+        {
+          "symbol": "N",
+          "unit": "m*deg",
+          "meaning": "同速率列的分子"
+        },
+        {
+          "symbol": "theta",
+          "unit": "deg",
+          "meaning": "切線交角"
+        }
+      ],
+      "relatedTables": [
+        "h.same-direction"
+      ]
+    }
+  ]
+}

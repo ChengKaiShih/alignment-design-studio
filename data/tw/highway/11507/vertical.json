@@ -1,0 +1,1375 @@
+{
+  "schemaVersion": "1.0.0",
+  "network": "highway",
+  "edition": "motc-highway-11507",
+  "topic": "vertical",
+  "tables": [
+    {
+      "id": "v.grade",
+      "title": "最大縱坡度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.10.2",
+        "printedPages": [
+          "3-23"
+        ],
+        "pdfPages": [
+          50
+        ],
+        "reference": "表 3.10.2"
+      },
+      "condition": "依設計速率。冰雪地區另有絕對上限；隧道另有建議值。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "GMax",
+          "label": "容許最大值",
+          "unit": "%",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "GRec",
+          "label": "建議值",
+          "unit": "%",
+          "role": "recommended",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          4,
+          3
+        ],
+        [
+          110,
+          4.5,
+          3.5
+        ],
+        [
+          100,
+          5,
+          4
+        ],
+        [
+          90,
+          5.5,
+          4.5
+        ],
+        [
+          80,
+          6,
+          5
+        ],
+        [
+          70,
+          7,
+          6
+        ],
+        [
+          60,
+          8,
+          7
+        ],
+        [
+          50,
+          9,
+          8
+        ],
+        [
+          40,
+          10,
+          9
+        ],
+        [
+          30,
+          11,
+          10
+        ],
+        [
+          25,
+          12,
+          11
+        ],
+        [
+          20,
+          12,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "v.grade-length",
+      "title": "縱坡臨界長與限制長",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.10.3",
+        "printedPages": [
+          "3-27"
+        ],
+        "pdfPages": [
+          54
+        ],
+        "reference": "表 3.10.3.3"
+      },
+      "condition": "10 馬力/公噸設計載重車、水平進坡；Lo 對應速差 15 km/h，Li 對應 25 km/h。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "VdGroup",
+          "label": "設計速率組",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "text"
+        },
+        {
+          "key": "VrGroup",
+          "label": "低流量平均行駛速率組",
+          "unit": "km/h",
+          "role": "reference",
+          "kind": "text"
+        },
+        {
+          "key": "G",
+          "label": "縱坡度",
+          "unit": "%",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "Lo",
+          "label": "縱坡臨界長",
+          "unit": "m",
+          "role": "reference",
+          "kind": "number"
+        },
+        {
+          "key": "Li",
+          "label": "縱坡限制長",
+          "unit": "m",
+          "role": "reference",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          "120",
+          "97",
+          2,
+          800,
+          "—"
+        ],
+        [
+          "120",
+          "97",
+          3,
+          450,
+          800
+        ],
+        [
+          "120",
+          "97",
+          4,
+          300,
+          500
+        ],
+        [
+          "110",
+          "91",
+          2,
+          800,
+          "—"
+        ],
+        [
+          "110",
+          "91",
+          3,
+          450,
+          800
+        ],
+        [
+          "110",
+          "91",
+          4,
+          300,
+          500
+        ],
+        [
+          "100",
+          "85",
+          3,
+          450,
+          900
+        ],
+        [
+          "100",
+          "85",
+          4,
+          300,
+          550
+        ],
+        [
+          "100",
+          "85",
+          5,
+          250,
+          400
+        ],
+        [
+          "90",
+          "78",
+          3,
+          550,
+          "—"
+        ],
+        [
+          "90",
+          "78",
+          4,
+          350,
+          600
+        ],
+        [
+          "90",
+          "78",
+          5,
+          250,
+          400
+        ],
+        [
+          "80",
+          "70",
+          4,
+          350,
+          850
+        ],
+        [
+          "80",
+          "70",
+          5,
+          250,
+          450
+        ],
+        [
+          "80",
+          "70",
+          6,
+          200,
+          300
+        ],
+        [
+          "70",
+          "62",
+          4,
+          500,
+          "—"
+        ],
+        [
+          "70",
+          "62",
+          5,
+          300,
+          "—"
+        ],
+        [
+          "70",
+          "62",
+          6,
+          200,
+          350
+        ],
+        [
+          "70",
+          "62",
+          7,
+          150,
+          250
+        ],
+        [
+          "60",
+          "54",
+          5,
+          400,
+          "—"
+        ],
+        [
+          "60",
+          "54",
+          6,
+          200,
+          500
+        ],
+        [
+          "60",
+          "54",
+          7,
+          150,
+          300
+        ],
+        [
+          "60",
+          "54",
+          8,
+          120,
+          200
+        ],
+        [
+          "≤50",
+          "≤46",
+          7,
+          180,
+          500
+        ],
+        [
+          "≤50",
+          "≤46",
+          8,
+          120,
+          400
+        ],
+        [
+          "≤50",
+          "≤46",
+          9,
+          100,
+          300
+        ],
+        [
+          "≤50",
+          "≤46",
+          10,
+          80,
+          200
+        ],
+        [
+          "≤50",
+          "≤46",
+          11,
+          70,
+          180
+        ],
+        [
+          "≤50",
+          "≤46",
+          12,
+          60,
+          150
+        ]
+      ],
+      "notes": [
+        "原表 120 與 110 km/h 共用縱坡度及長度欄。"
+      ]
+    },
+    {
+      "id": "v.curve",
+      "title": "豎曲線 K 值與絕對最短長度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.13",
+        "printedPages": [
+          "3-29"
+        ],
+        "pdfPages": [
+          56
+        ],
+        "reference": "表 3.13"
+      },
+      "condition": "須設豎曲線時，依凸型／凹型及設計速率選用 K；實際 Lv 同時不得低於絕對最短長度。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "crestKRec",
+          "label": "凸型建議 K",
+          "unit": "m/%",
+          "role": "recommended",
+          "kind": "number"
+        },
+        {
+          "key": "crestKMin",
+          "label": "凸型容許最小 K",
+          "unit": "m/%",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "sagKRec",
+          "label": "凹型建議 K",
+          "unit": "m/%",
+          "role": "recommended",
+          "kind": "number"
+        },
+        {
+          "key": "sagKMin",
+          "label": "凹型容許最小 K",
+          "unit": "m/%",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "LvAbsoluteMin",
+          "label": "最短長度規定值",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          195,
+          95,
+          70,
+          47,
+          65
+        ],
+        [
+          110,
+          140,
+          75,
+          60,
+          42,
+          60
+        ],
+        [
+          100,
+          100,
+          60,
+          50,
+          36,
+          55
+        ],
+        [
+          90,
+          70,
+          44,
+          40,
+          30,
+          50
+        ],
+        [
+          80,
+          47,
+          31,
+          30,
+          24,
+          45
+        ],
+        [
+          70,
+          30,
+          20,
+          23,
+          19,
+          40
+        ],
+        [
+          60,
+          18,
+          13,
+          17,
+          14,
+          35
+        ],
+        [
+          50,
+          10,
+          8,
+          12,
+          10,
+          30
+        ],
+        [
+          40,
+          5,
+          4,
+          7,
+          6,
+          25
+        ],
+        [
+          30,
+          3,
+          3,
+          4,
+          4,
+          20
+        ],
+        [
+          25,
+          2,
+          2,
+          3,
+          3,
+          15
+        ],
+        [
+          20,
+          1,
+          1,
+          2,
+          2,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "v.combined-grade",
+      "title": "最大合成坡度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.12",
+        "printedPages": [
+          "3-28"
+        ],
+        "pdfPages": [
+          55
+        ],
+        "reference": "表 3.12"
+      },
+      "condition": "平曲線與縱坡重疊處，依原表速度或速度組；冰雪另受 10% 上限。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "VdGroup",
+          "label": "速率或速率組",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "text"
+        },
+        {
+          "key": "IMax",
+          "label": "合成坡度最大值",
+          "unit": "%",
+          "role": "required",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          "120～100",
+          10
+        ],
+        [
+          "90～80",
+          10.5
+        ],
+        [
+          "70～60",
+          11
+        ],
+        [
+          "50",
+          11.5
+        ],
+        [
+          "40",
+          12
+        ],
+        [
+          "30",
+          12.5
+        ],
+        [
+          "25",
+          13
+        ],
+        [
+          "20",
+          13
+        ]
+      ]
+    },
+    {
+      "id": "v.stop-sight",
+      "title": "最短停車視距",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.3.1",
+        "printedPages": [
+          "3-3"
+        ],
+        "pdfPages": [
+          30
+        ],
+        "reference": "表 3.3.1.1"
+      },
+      "condition": "各級公路；坡度超出 ±3% 時宜考量影響。加減值依正負坡分欄。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "SsMin",
+          "label": "容許最小值",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "SsRec",
+          "label": "建議值",
+          "unit": "m",
+          "role": "recommended",
+          "kind": "number"
+        },
+        {
+          "key": "SsDeltaUp3",
+          "label": "+3% 坡度修正",
+          "unit": "m",
+          "role": "conditional",
+          "kind": "number"
+        },
+        {
+          "key": "SsDeltaDown3",
+          "label": "−3% 坡度修正",
+          "unit": "m",
+          "role": "conditional",
+          "kind": "number"
+        },
+        {
+          "key": "SsDeltaUp6",
+          "label": "+6% 坡度修正",
+          "unit": "m",
+          "role": "conditional",
+          "kind": "number"
+        },
+        {
+          "key": "SsDeltaDown6",
+          "label": "−6% 坡度修正",
+          "unit": "m",
+          "role": "conditional",
+          "kind": "number"
+        },
+        {
+          "key": "SsDeltaUp9",
+          "label": "+9% 坡度修正",
+          "unit": "m",
+          "role": "conditional",
+          "kind": "number"
+        },
+        {
+          "key": "SsDeltaDown9",
+          "label": "−9% 坡度修正",
+          "unit": "m",
+          "role": "conditional",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          195,
+          250,
+          -14,
+          14,
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          110,
+          175,
+          220,
+          -12,
+          12,
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          100,
+          155,
+          185,
+          -10,
+          10,
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          90,
+          135,
+          160,
+          -8,
+          8,
+          "—",
+          "—",
+          "—",
+          "—"
+        ],
+        [
+          80,
+          110,
+          130,
+          -6,
+          6,
+          -11,
+          15,
+          "—",
+          "—"
+        ],
+        [
+          70,
+          90,
+          105,
+          -5,
+          5,
+          -9,
+          11,
+          "—",
+          "—"
+        ],
+        [
+          60,
+          70,
+          85,
+          -3,
+          3,
+          -6,
+          8,
+          "—",
+          "—"
+        ],
+        [
+          50,
+          55,
+          65,
+          -2,
+          2,
+          -4,
+          6,
+          -6,
+          10
+        ],
+        [
+          40,
+          40,
+          50,
+          -2,
+          2,
+          -3,
+          4,
+          -4,
+          6
+        ],
+        [
+          30,
+          30,
+          35,
+          -1,
+          1,
+          -2,
+          2,
+          -2,
+          3
+        ],
+        [
+          25,
+          25,
+          30,
+          -1,
+          1,
+          -1,
+          1,
+          -2,
+          2
+        ],
+        [
+          20,
+          20,
+          20,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    {
+      "id": "v.passing-sight",
+      "title": "最短超車視距",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.3.1",
+        "printedPages": [
+          "3-4"
+        ],
+        "pdfPages": [
+          31
+        ],
+        "reference": "表 3.3.1.2"
+      },
+      "condition": "雙向雙車道公路；視距不足應劃設禁止超車標線。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "SpMin",
+          "label": "容許最小值",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "SpRec",
+          "label": "建議值",
+          "unit": "m",
+          "role": "recommended",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          "—",
+          "—"
+        ],
+        [
+          110,
+          "—",
+          "—"
+        ],
+        [
+          100,
+          "—",
+          "—"
+        ],
+        [
+          90,
+          420,
+          600
+        ],
+        [
+          80,
+          380,
+          540
+        ],
+        [
+          70,
+          330,
+          470
+        ],
+        [
+          60,
+          290,
+          410
+        ],
+        [
+          50,
+          240,
+          340
+        ],
+        [
+          40,
+          200,
+          280
+        ],
+        [
+          30,
+          160,
+          220
+        ],
+        [
+          25,
+          140,
+          195
+        ],
+        [
+          20,
+          120,
+          160
+        ]
+      ]
+    },
+    {
+      "id": "v.decision-sight",
+      "title": "最短應變視距",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.3.1",
+        "printedPages": [
+          "3-4"
+        ],
+        "pdfPages": [
+          31
+        ],
+        "reference": "表 3.3.1.3"
+      },
+      "condition": "應變情境按區位及操作需求選取；視距不足時配合交通管制措施。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "Vd",
+          "label": "設計速率",
+          "unit": "km/h",
+          "role": "key",
+          "kind": "number"
+        },
+        {
+          "key": "Sd1",
+          "label": "鄉區須停止",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "Sd2",
+          "label": "市區須停止",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "Sd3",
+          "label": "鄉區須改變車速、車道或車向",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "Sd4",
+          "label": "市區須改變車速、車道或車向",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          120,
+          265,
+          470,
+          360,
+          470
+        ],
+        [
+          110,
+          235,
+          420,
+          330,
+          430
+        ],
+        [
+          100,
+          200,
+          370,
+          315,
+          400
+        ],
+        [
+          90,
+          170,
+          325,
+          270,
+          360
+        ],
+        [
+          80,
+          140,
+          280,
+          230,
+          315
+        ],
+        [
+          70,
+          115,
+          235,
+          200,
+          275
+        ],
+        [
+          60,
+          95,
+          195,
+          170,
+          235
+        ],
+        [
+          50,
+          70,
+          155,
+          145,
+          195
+        ]
+      ]
+    },
+    {
+      "id": "v.eye-target",
+      "title": "視點與目標物高度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.3.2",
+        "printedPages": [
+          "3-5"
+        ],
+        "pdfPages": [
+          32
+        ],
+        "reference": "表 3.3.2"
+      },
+      "condition": "以內線車道中心丈量，採平縱面可視距離較小值。",
+      "status": "complete",
+      "columns": [
+        {
+          "key": "sight",
+          "label": "視距類型",
+          "unit": "1",
+          "role": "key",
+          "kind": "text"
+        },
+        {
+          "key": "He",
+          "label": "視點高度",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        },
+        {
+          "key": "Ho",
+          "label": "目標物高度",
+          "unit": "m",
+          "role": "required",
+          "kind": "number"
+        }
+      ],
+      "rows": [
+        [
+          "stopping",
+          1.05,
+          0.15
+        ],
+        [
+          "decision",
+          1.05,
+          0.6
+        ],
+        [
+          "passing",
+          1.05,
+          1.3
+        ]
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "v.grade-drainage",
+      "title": "縱坡特殊條件",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.10.1",
+        "printedPages": [
+          "3-23"
+        ],
+        "pdfPages": [
+          50
+        ],
+        "reference": "§3.10.1"
+      },
+      "condition": "路塹、橋梁或隧道路段考量排水",
+      "classification": "recommended",
+      "statement": "依路段及適用條件檢核縱坡。",
+      "values": [
+        {
+          "symbol": "G",
+          "value": 0.3,
+          "unit": "%",
+          "operator": ">="
+        }
+      ]
+    },
+    {
+      "id": "v.grade-ice",
+      "title": "縱坡特殊條件",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.10.2",
+        "printedPages": [
+          "3-23"
+        ],
+        "pdfPages": [
+          50
+        ],
+        "reference": "§3.10.2"
+      },
+      "condition": "冰雪地區",
+      "classification": "required",
+      "statement": "依路段及適用條件檢核縱坡。",
+      "values": [
+        {
+          "symbol": "G",
+          "value": 8,
+          "unit": "%",
+          "operator": "<="
+        }
+      ]
+    },
+    {
+      "id": "v.grade-tunnel-mech",
+      "title": "縱坡特殊條件",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.10.2",
+        "printedPages": [
+          "3-23"
+        ],
+        "pdfPages": [
+          50
+        ],
+        "reference": "§3.10.2"
+      },
+      "condition": "有機械通風設施之隧道",
+      "classification": "recommended",
+      "statement": "依路段及適用條件檢核縱坡。",
+      "values": [
+        {
+          "symbol": "G",
+          "value": 2,
+          "unit": "%",
+          "operator": "<"
+        }
+      ]
+    },
+    {
+      "id": "v.grade-tunnel-no-mech",
+      "title": "縱坡特殊條件",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.10.2",
+        "printedPages": [
+          "3-23"
+        ],
+        "pdfPages": [
+          50
+        ],
+        "reference": "§3.10.2"
+      },
+      "condition": "無需機械通風之隧道",
+      "classification": "recommended",
+      "statement": "依路段及適用條件檢核縱坡。",
+      "values": [
+        {
+          "symbol": "G",
+          "value": 3,
+          "unit": "%",
+          "operator": "<"
+        }
+      ]
+    },
+    {
+      "id": "v.curve-waiver",
+      "title": "豎曲線免設條件",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.13",
+        "printedPages": [
+          "3-28"
+        ],
+        "pdfPages": [
+          55
+        ],
+        "reference": "§3.13"
+      },
+      "condition": "Vd ≤ 40 km/h，且相鄰縱坡絕對差 < 0.5 個百分點",
+      "classification": "exception",
+      "statement": "公路坡度變化處同時符合兩項條件時得免設。",
+      "values": [
+        {
+          "symbol": "Vd",
+          "value": 40,
+          "unit": "km/h",
+          "operator": "<="
+        },
+        {
+          "symbol": "deltaG",
+          "value": 0.5,
+          "unit": "%",
+          "operator": "<"
+        }
+      ]
+    },
+    {
+      "id": "v.combined-ice",
+      "title": "冰雪地區最大合成坡度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.12",
+        "printedPages": [
+          "3-28"
+        ],
+        "pdfPages": [
+          55
+        ],
+        "reference": "§3.12"
+      },
+      "condition": "冰雪地區之平曲線縱坡路段",
+      "classification": "required",
+      "statement": "合成坡度須另受冰雪地區上限。",
+      "values": [
+        {
+          "symbol": "I",
+          "value": 10,
+          "unit": "%",
+          "operator": "<="
+        }
+      ]
+    }
+  ],
+  "formulas": [
+    {
+      "id": "v.continuous-grade",
+      "title": "連續坡坡長比例",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.10.3",
+        "printedPages": [
+          "3-24"
+        ],
+        "pdfPages": [
+          51
+        ],
+        "reference": "§3.10.3"
+      },
+      "condition": "設計速率 Vd ≤ 50 km/h 之連續坡。",
+      "classification": "exception",
+      "expression": "sum_j(Lj/Ltj) <= 1",
+      "output": {
+        "symbol": "gradeLengthRatioSum",
+        "unit": "ratio",
+        "meaning": "各坡長比值總和"
+      },
+      "inputs": [
+        {
+          "symbol": "Lj",
+          "unit": "m",
+          "meaning": "第 j 段實際坡長"
+        },
+        {
+          "symbol": "Ltj",
+          "unit": "m",
+          "meaning": "第 j 段對應 Lo 或 Li"
+        }
+      ],
+      "relatedTables": [
+        "v.grade-length"
+      ]
+    },
+    {
+      "id": "v.lv",
+      "title": "豎曲線最短長度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.13",
+        "printedPages": [
+          "3-29"
+        ],
+        "pdfPages": [
+          56
+        ],
+        "reference": "表 3.13 及表下注記"
+      },
+      "condition": "須設豎曲線，坡差使用百分點數值，例如 +2% 至 −1% 輸入 3。",
+      "classification": "required",
+      "expression": "LvMin = max(K*abs(G2-G1), LvAbsoluteMin)",
+      "output": {
+        "symbol": "LvMin",
+        "unit": "m",
+        "meaning": "依選用 K 求得之最短長度"
+      },
+      "inputs": [
+        {
+          "symbol": "K",
+          "unit": "m/%",
+          "meaning": "凸型或凹型之選用 K 值"
+        },
+        {
+          "symbol": "G1",
+          "unit": "%",
+          "meaning": "前坡"
+        },
+        {
+          "symbol": "G2",
+          "unit": "%",
+          "meaning": "後坡"
+        },
+        {
+          "symbol": "LvAbsoluteMin",
+          "unit": "m",
+          "meaning": "依速率取絕對最短長度"
+        }
+      ],
+      "relatedTables": [
+        "v.curve"
+      ]
+    },
+    {
+      "id": "v.combined-grade-formula",
+      "title": "合成坡度",
+      "source": {
+        "sourceId": "motc-highway-11507",
+        "clause": "3.12",
+        "printedPages": [
+          "3-28"
+        ],
+        "pdfPages": [
+          55
+        ],
+        "reference": "§3.12"
+      },
+      "condition": "公路平曲線縱坡路段，e 與 G 均採百分比欄位數值。",
+      "classification": "required",
+      "expression": "I = sqrt(G^2 + e^2)",
+      "output": {
+        "symbol": "I",
+        "unit": "%",
+        "meaning": "合成坡度"
+      },
+      "inputs": [
+        {
+          "symbol": "G",
+          "unit": "%",
+          "meaning": "縱坡度"
+        },
+        {
+          "symbol": "e",
+          "unit": "%",
+          "meaning": "超高率"
+        }
+      ],
+      "relatedTables": [
+        "v.combined-grade"
+      ]
+    }
+  ]
+}
