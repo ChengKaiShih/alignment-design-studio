@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="台灣公路線形設計、規範速查與批次檢核。">
+  <title>Alignment Design Studio｜線形設計工具</title>
+  <link rel="stylesheet" href="./src/ui/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="#horizontal" aria-label="Alignment Design Studio 首頁">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#163b72"/><path d="M8 27c9 0 5-17 20-18M8 21c9 0 6-15 20-16M13 30c11-3 3-15 15-16" fill="none" stroke="#fff" stroke-width="1.6"/></svg>
+      <span>Alignment Design Studio<small>公路線形設計工具</small></span>
+    </a>
+    <div class="version"><span>規範版本</span><select id="edition" aria-label="規範版本"></select></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar"><nav id="nav" aria-label="功能"></nav></aside>
+    <main id="main">
+      <div id="boot" role="status">正在載入規範資料…</div>
+    </main>
+  </div>
+  <footer>工程資料在瀏覽器內處理 <span>·</span> 公路路線設計規範</footer>
+  <script type="module" src="./src/ui/app.mjs"></script>
+</body>
+</html>

@@ -1,8 +1,14 @@
 # Alignment Design Studio
 
-供台灣定線工程師使用的線形設計工具。目前版本包含 **Step 1 規範資料庫與 Step 2～5 計算引擎**，範圍包括平曲線、超高、豎曲線、匝道及橫斷面。後續將以 GitHub Pages 提供瀏覽器本機計算，並搭配 Civil 3D 2021。
+供台灣定線工程師使用的線形設計工具。目前版本提供平曲線、超高、豎曲線、匝道、橫斷面、規範速查及批次檢核。批次頁支援 CSV、Excel、JSON 與部分 Civil 3D 2021 LandXML 幾何。工程案例及部署進度見 [開發路線圖](ROADMAP.md)。
 
 資料以交通部民國 115 年 7 月 28 日發布、同日生效的《公路路線設計規範》為準，文號交綜（一）字第11586004125號。頁碼以生效公報的規範附件為基準。 [交通部發布頁](https://www.motc.gov.tw/ch/app/data/view?id=740&module=divpubreg&serno=440) · [行政院公報](https://gazette.nat.gov.tw/EG_FileManager/eguploadpub/eg032137/ch06/type1/gov50/num16/Eg.htm)
+
+## 開啟網站
+
+在專案根目錄執行 `python -m http.server 8000`，從瀏覽器進入 [本機網站](http://localhost:8000/)。若需部署靜態檔案，執行 `python scripts/build_static.py` 產出 `dist/`。
+
+網站提供設計輸入、規範原頁連結、批次範本與匯出。[批次檢核與 Civil 3D 2021](docs/BATCH.md)
 
 ## 目錄
 
@@ -13,9 +19,11 @@
 | `schema/` | JSON Schema Draft 2020-12，分為索引及資料集 |
 | `scripts/` | 離線驗證程式與獨立抽查控制值 |
 | `docs/` | 原表對照、資料契約、工程幾何附記與待辦 |
+| `index.html`、`src/ui/` | 網站入口與規範速查、工程檢核、批次介面 |
+| `src/batch.mjs`、`src/landxml.mjs`、`src/workbook.mjs` | 批次格式、LandXML 與 Excel 交換 |
 | `src/engine/` | 瀏覽器可使用的 ES Modules 計算與檢核引擎 |
 | `test/` | 來源溯查、邊界及公式回歸案例 |
-| `src/ui/` | 網頁介面預留目錄 |
+| `AGENTS.md` | 開發交接、資料修改原則與驗證方式 |
 
 ## 查閱與維護
 
@@ -24,9 +32,9 @@
 - 例如查 80 km/h、採最大超高率 8% 的平曲線容許最小半徑，在 `h.rmin` 找到 `Vd=80` 列與 `RminE8` 欄，得 230 m。最大超高率的區位與氣候限制另查 `s.emax`，超高及其漸變另用各自條件檢核。 [原表對照](docs/SOURCE-MAP.md)
 - 新增版次時在 `data/<地區>/<系統>/<版次>/` 建立資料集並登錄來源。計算紀錄應固定查核所用版次和記錄 ID。 [資料契約](docs/DATA-CONTRACT.md)
 
-## 驗證
+## 本機驗證
 
-使用 Python 3.10 或以上版本。有 `jsonschema` 時可直接執行第二行。
+解壓後進入包含 `package.json` 的專案根目錄。執行資料驗證需 Python 3.10 或以上版本。已安裝 `jsonschema` 時可直接執行第二行。
 
 ```sh
 python -m pip install -r scripts/requirements.txt
@@ -43,4 +51,4 @@ python scripts/validate_data.py --source-pdf /path/to/Eg01.pdf
 
 本次結果與工程抽查樣例見 [Step 1 驗證紀錄](docs/VALIDATION.md)。
 
-計算引擎可用 `npm test` 驗證。使用方式與待確認輸出格式見 [線形設計引擎 API](docs/ENGINE.md)。尚待確認的原文切換條件及後續工程幾何定義見 [待查證及待補充項目](docs/OPEN-ITEMS.md)。
+計算引擎使用 Node.js 與內建測試工具，可直接執行 `npm test`。本次用 Node.js 24 驗證。Node.js 使用範例及 HTTP 伺服器的載入方式見 [線形設計引擎 API](docs/ENGINE.md)。開發或交接前請先讀 [AGENTS.md](AGENTS.md)。工程適用性待確認事項見 [待查證及待補充項目](docs/OPEN-ITEMS.md)。
