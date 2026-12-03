@@ -1,4 +1,4 @@
-import { operations } from "../batch.mjs";
+import { operations } from "../batch.mjs?v=1.1.0";
 import { validateMaximumPct } from "../maximum-superelevation.mjs";
 import { pageDiagram } from "./diagrams.mjs";
 import { maximumPctLabel, maximumPctSelect, updateMaximumPctSelect } from "./maximum-pct-select.mjs";

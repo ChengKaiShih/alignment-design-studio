@@ -1,7 +1,7 @@
 import { createStandards } from "../engine/index.mjs";
-import { batchPage } from "./batch-page.mjs";
-import { calculation } from "./calculation.mjs";
-import { catalogPage } from "./catalog.mjs";
+import { batchPage } from "./batch-page.mjs?v=1.1.0";
+import { calculation } from "./calculation.mjs?v=1.1.0";
+import { catalogPage } from "./catalog.mjs?v=1.1.0";
 import { config } from "./config.mjs";
 import { el } from "./dom.mjs";
 

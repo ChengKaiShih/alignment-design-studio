@@ -1,4 +1,4 @@
-import { toCsv } from "../batch.mjs";
+import { toCsv } from "../batch.mjs?v=1.1.0";
 import { pageDiagram } from "./diagrams.mjs";
 import { action, details, download, el, format, heading, sourceLinks, table } from "./dom.mjs";
 
