@@ -4,6 +4,9 @@ import { readWorkbook, writeWorkbook } from "../workbook.mjs";
 import { config, samples } from "./config.mjs";
 import { action, details, download, el, heading, pill, table } from "./dom.mjs";
 import { showResult } from "./calculation.mjs";
+import { validateMaximumPct } from "../maximum-superelevation.mjs";
+import { pageDiagram } from "./diagrams.mjs";
+import { maximumPctLabel, maximumPctSelect, updateMaximumPctSelect } from "./maximum-pct-select.mjs";
 
 const limit = 10000;
 
@@ -18,10 +21,17 @@ export function batchPage(main, db) {
   const notice = el("div", { "aria-live": "polite" });
   const output = el("div", { "aria-live": "polite" });
   const speed = el("input", { type: "number", min: 1, step: "any", placeholder: "例如 80" });
-  const emax = el("input", { type: "number", min: 0, max: 100, step: "any", placeholder: "例如 8" });
+  const emax = maximumPctSelect();
   const zone = el("select", {}, el("option", { value: "" }, "請選擇"),
     el("option", { value: "rural-no-ice" }, "鄉區 · 一般"), el("option", { value: "rural-ice" }, "鄉區 · 冰雪"), el("option", { value: "urban" }, "市區"));
-  const getDefaults = () => ({ speed: Number(speed.value), maximumPct: Number(emax.value), zone: zone.value });
+  const refreshMaximumPct = () => updateMaximumPctSelect(emax, db, zone.value);
+  refreshMaximumPct();
+  zone.addEventListener("change", refreshMaximumPct);
+  const getDefaults = () => {
+    const defaults = { speed: Number(speed.value), maximumPct: Number(emax.value), zone: zone.value };
+    validateMaximumPct(db, "horizontal", defaults);
+    return defaults;
+  };
   let generation = 0;
   let importedRows;
 
@@ -104,7 +114,7 @@ export function batchPage(main, db) {
 
   const template = templateRows(samples);
   main.replaceChildren(heading("批次檢核", "資料交換", "匯入多筆線形資料，檢查結果並保留每筆的規範依據。"),
-    el("div", { class: "deck" }, el("section", { class: "card" },
+    pageDiagram("batch"), el("div", { class: "deck" }, el("section", { class: "card" },
       el("div", { class: "card-heading" }, el("h2", {}, "匯入資料"), el("div", { class: "tools" },
         action("CSV 範本", () => download("alignment-template.csv", toCsv(template), "text/csv;charset=utf-8"), true),
         action("Excel 範本", () => download("alignment-template.xlsx", writeWorkbook(template)), true),
@@ -112,7 +122,7 @@ export function batchPage(main, db) {
       el("div", { class: "tools" }, file, action("載入範例", () => { invalidate(); input.value = JSON.stringify({ rows: samples }, null, 2); }, true)),
       details("Civil 3D 2021 · LandXML 匯入設定", el("div", {},
         el("p", { class: "muted" }, "匯入前填寫本檔共用的設計條件。不同設計速率的路段可分檔匯入，或在下方逐筆調整。"),
-        el("div", { class: "form-fields" }, el("label", {}, "設計速率 (km/h)", speed), el("label", {}, "最大超高率 (%)", emax), el("label", {}, "區位", zone)),
+        el("div", { class: "form-fields" }, el("label", {}, "設計速率 (km/h)", speed), el("label", {}, maximumPctLabel, emax), el("label", {}, "區位", zone)),
         el("p", { class: "muted" }, "支援公尺制的圓曲線與對稱豎曲線。平曲線的超高漸變條件請另填；遇到斷鏈會略過該定線。"))),
       notice,
       el("label", { class: "batch-editor" }, "輸入預覽與編輯", input),

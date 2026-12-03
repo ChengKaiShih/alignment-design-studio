@@ -1,4 +1,7 @@
 import { operations } from "../batch.mjs";
+import { validateMaximumPct } from "../maximum-superelevation.mjs";
+import { pageDiagram } from "./diagrams.mjs";
+import { maximumPctLabel, maximumPctSelect, updateMaximumPctSelect } from "./maximum-pct-select.mjs";
 import { config, label } from "./config.mjs";
 import { action, details, download, el, format, heading, pill, sourceLinks, table } from "./dom.mjs";
 
@@ -96,8 +99,9 @@ export function calculation(main, db, operation) {
   const target = el("div", { "aria-live": "polite" });
   const exportResult = action("下載計算 JSON", () => download(`${operation}-result.json`, JSON.stringify(last, null, 2)), true);
   const fields = Object.entries(initial).filter(([name]) => name !== "runoff").map(([name, value]) => {
-    const control = optionControl(name, value, choices[name]);
-    return [name, value, control, el("label", { class: typeof value === "object" ? "wide" : "" }, label(name), control)];
+    const control = name === "maximumPct" ? maximumPctSelect() : optionControl(name, value, choices[name]);
+    const title = name === "maximumPct" ? maximumPctLabel : label(name);
+    return [name, value, control, el("label", { class: typeof value === "object" ? "wide" : "" }, title, control)];
   });
   const runoffValues = initial.runoff ? { ...initial.runoff, crownReversal: false } : null;
   const runoffToggle = runoffValues && optionControl("includeRunoff", true);
@@ -113,6 +117,22 @@ export function calculation(main, db, operation) {
   });
   const extra = el("textarea", { rows: 4, placeholder: '{ "actualM": 180 }', "aria-label": "其他引擎欄位 JSON", spellcheck: "false" });
   let last;
+  const maximumControl = fields.find(([name]) => name === "maximumPct")?.[2];
+  const zoneControl = fields.find(([name]) => name === "zone")?.[2];
+  if (maximumControl && zoneControl) {
+    updateMaximumPctSelect(maximumControl, db, zoneControl.value, initial.maximumPct);
+    function requestRecalculation() {
+      last = undefined;
+      exportResult.disabled = true;
+      target.replaceChildren(el("p", { class: "muted" }, maximumControl.value
+        ? "設計條件已變更，請重新計算。" : "請先選擇適用於此區位的最大超高率。"));
+    }
+    zoneControl.addEventListener("change", () => {
+      updateMaximumPctSelect(maximumControl, db, zoneControl.value);
+      requestRecalculation();
+    });
+    maximumControl.addEventListener("change", requestRecalculation);
+  }
   function calculate() {
     try {
       const overrides = JSON.parse(extra.value.trim() || "{}");
@@ -121,7 +141,9 @@ export function calculation(main, db, operation) {
         .filter(([, value]) => value !== undefined));
       if (runoffToggle?.checked) inputs.runoff = Object.fromEntries(runoffFields.map(([name, value, control]) =>
         [name, readField(value, control)]));
-      last = operations[operation](db, { ...inputs, ...overrides });
+      const effectiveInput = { ...inputs, ...overrides };
+      validateMaximumPct(db, operation, effectiveInput);
+      last = operations[operation](db, effectiveInput);
       target.replaceChildren(showResult(last));
       exportResult.disabled = false;
     } catch (error) {
@@ -137,6 +159,7 @@ export function calculation(main, db, operation) {
       if (typeof value === "boolean") control.checked = value;
       else control.value = typeof value === "object" ? JSON.stringify(value, null, Array.isArray(value) ? 0 : 2) : value;
     }
+    if (maximumControl) updateMaximumPctSelect(maximumControl, db, zoneControl.value, initial.maximumPct);
     extra.value = "";
     calculate();
   }, true);
@@ -146,7 +169,7 @@ export function calculation(main, db, operation) {
     runoffSection,
     details("其他引擎欄位", el("div", {}, el("p", { class: "muted" }, "依 API 欄名填寫 JSON，可補上實設值或例外條件。相同欄位以本區為準。"), extra)),
     el("div", { class: "tools spaced" }, el("button", { class: "action", type: "submit" }, "計算與檢核"), loadSample));
-  main.replaceChildren(heading(title, group), el("div", { class: "grid" }, useForm,
+  main.replaceChildren(heading(title, group), pageDiagram(operation), el("div", { class: "grid" }, useForm,
     el("section", { class: "card" }, el("div", { class: "card-heading" }, el("h2", {}, "計算結果"), exportResult), target)));
   calculate();
 }

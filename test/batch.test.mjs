@@ -28,3 +28,17 @@ test("an invalid row cannot suppress a valid check or its export", () => {
   assert.equal(output[1].output.values.minimumRadiusM, 230);
   assert.equal(batchSummary(output)[2][3], "motc-highway-11507");
 });
+
+test("batch rejects emax missing from either table's available options", () => {
+  const common = { speed: 80, radius: 250, noRunoff: true };
+  const results = runBatch(db, normalizeRows([
+    { id: "no-slot", operation: "horizontal", ...common, zone: "urban", maximumPct: 7 },
+    { id: "outside-zone", operation: "horizontal", ...common, zone: "rural-ice", maximumPct: 10 },
+    { id: "valid", operation: "horizontal", ...common, zone: "rural-no-ice", maximumPct: 8 },
+  ]));
+  assert.equal(results[0].status, "輸入錯誤");
+  assert.match(results[0].error, /4%、6%、8%/);
+  assert.equal(results[1].status, "輸入錯誤");
+  assert.match(results[1].error, /6%、8%/);
+  assert.equal(results[2].output.values.minimumRadiusM, 230);
+});

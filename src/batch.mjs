@@ -1,4 +1,5 @@
 import * as engine from "./engine/index.mjs";
+import { validateMaximumPct } from "./maximum-superelevation.mjs";
 
 export const operations = Object.freeze({
   horizontal: engine.calculateHorizontal,
@@ -39,6 +40,7 @@ export function runBatch(db, rows) {
     try {
       if (row.error) throw new TypeError(row.error);
       if (!Object.hasOwn(operations, row.operation)) throw new RangeError(`未支援檢核類型 ${row.operation || "（空白）"}`);
+      validateMaximumPct(db, row.operation, row.input);
       const output = operations[row.operation](db, row.input);
       const items = Array.isArray(output) ? output : [output];
       const rank = ["不符合", "待確認", "未達建議", "符合", "已計算"];
