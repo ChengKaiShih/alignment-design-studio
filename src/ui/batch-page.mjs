@@ -3,7 +3,7 @@ import { parseLandXml } from "../landxml.mjs";
 import { readWorkbook, writeWorkbook } from "../workbook.mjs";
 import { config, samples } from "./config.mjs?v=1.2.0";
 import { action, details, download, el, heading, pill, table } from "./dom.mjs";
-import { showResult } from "./calculation.mjs?v=1.2.0";
+import { showResult } from "./calculation.mjs?v=1.2.0-r2";
 import { validateMaximumPct } from "../maximum-superelevation.mjs";
 import { maximumPctLabel, maximumPctSelect, updateMaximumPctSelect } from "./maximum-pct-select.mjs";
 

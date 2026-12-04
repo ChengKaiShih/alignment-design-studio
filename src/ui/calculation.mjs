@@ -182,7 +182,7 @@ export function calculation(main, db, operation) {
     el("h2", {}, "設計輸入"),
     el("div", { class: "form-fields" }, fields.map((field) => field[3])),
     runoffSection,
-    runoffSection ? pageDiagram("runoff", "超高漸變橫斷面") : null,
+    operation === "horizontal" ? pageDiagram("runoff", "超高漸變橫斷面") : null,
     details("其他引擎欄位", el("div", {}, el("p", { class: "muted" }, "依 API 欄名填寫 JSON，可補上實設值或例外條件。相同欄位以本區為準。"), extra)),
     el("div", { class: "tools spaced" }, el("button", { class: "action", type: "submit" }, "計算與檢核"), loadSample));
   main.replaceChildren(heading(title, group), rampReference?.panel ?? pageDiagram(operation), el("div", { class: "grid" }, useForm,
