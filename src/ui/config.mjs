@@ -26,7 +26,7 @@ export const config = {
   superelevation: ["超高率", "超高設計", { speed: 80, radius: 250, maximumPct: 8, crownPct: 2, zone: "rural-no-ice", road: "mainline", exemptionBasis: "recommended" }, { zone: zones, road: { mainline: "主線", ramp: "匝環道" }, exemptionBasis: { minimum: "容許最小值", recommended: "建議值" } }],
   runoff: ["超高漸變", "超高設計", { speed: 80, ...runoff, crownReversal: false }],
   vertical: ["豎曲線", "縱面線形", { speed: 80, incomingPct: -0.75, outgoingPct: 0.75, lengthM: 45, pviStationM: 1000, pviElevationM: 100 }],
-  ramp: ["匝道分匯流", "匝道設計", { direction: "exit", layout: "parallel", mainSpeed: 80, rampPointSpeed: 40, gradePct: 0, laneCount: 1 }, { direction: { entry: "入口", exit: "出口" }, layout: { parallel: "平行式", direct: "直接式" } }],
+  ramp: ["匝道分匯流", "匝道設計", { direction: "exit", layout: "parallel", mainSpeed: 80, rampPointSpeed: 40, gradePct: 0, laneCount: 1 }, { direction: { entry: "入口", exit: "出口" }, layout: { parallel: "平行式", direct: "直接式" }, laneCount: { 1: "單車道", 2: "雙車道" } }],
   "ramp-width": ["匝道寬度", "匝道設計", { innerRadiusM: 100, lanes: 1, vehicle: "WB12" }, { vehicle: { P: "小客車", SU: "貨車", WB12: "中型半聯結車" } }],
   "ramp-spacing": ["鼻端間距", "匝道設計", { speed: 80, sequence: "exit-entry", actualM: 120 }, { sequence: { same: "連續入口或連續出口", "exit-entry": "出口接入口", "entry-exit": "入口接出口" } }],
   "cross-section": ["車道與路肩", "橫斷面", { speed: 80, roadGrade: 2, laneWidthM: 3.5, innerShoulderM: 1, outerShoulderM: 2.5 }],

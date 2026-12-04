@@ -1,8 +1,9 @@
 import { operations } from "../batch.mjs?v=1.1.0";
 import { validateMaximumPct } from "../maximum-superelevation.mjs";
-import { pageDiagram } from "./diagrams.mjs";
+import { pageDiagram } from "./diagrams.mjs?v=1.2.0";
+import { rampLengths, rampReferencePanel } from "./ramp-reference.mjs";
 import { maximumPctLabel, maximumPctSelect, updateMaximumPctSelect } from "./maximum-pct-select.mjs";
-import { config, label } from "./config.mjs";
+import { config, label } from "./config.mjs?v=1.2.0";
 import { action, details, download, el, format, heading, pill, sourceLinks, table } from "./dom.mjs";
 
 const valueLabels = {
@@ -58,7 +59,6 @@ export function showResult(output) {
   const metrics = Object.entries(values).filter(([key]) => Object.hasOwn(valueLabels, key));
   if (values.spiralMinimum) metrics.splice(1, 0, ["容許 Ls (m)", values.spiralMinimum.lengthM], ["對應 A (m)", values.spiralMinimum.parameterM], ["建議 Ls (m)", values.spiralRecommended.lengthM]);
   if (values.curve) metrics.unshift(["控制最短豎曲線長 (m)", values.curve.minimumM]);
-  for (const [key, value] of Object.entries(values.applicableLengthsM ?? {})) metrics.push([`${key} (m)`, value]);
   for (const [key, value] of Object.entries(values.formulaCandidate ?? {})) {
     const names = { displayMinimumPct: "公式容許超高 (%)", displayRecommendedPct: "公式建議超高 (%)", displayPct: "市區公式超高 (%)", crown: "公式路拱" };
     if (names[key]) metrics.push([names[key], value]);
@@ -81,6 +81,7 @@ export function showResult(output) {
     pill(status),
     metrics.length ? el("div", { class: "kpis" }, metrics.map(([key, value]) => el("div", { class: "kpi" },
       el("span", {}, valueLabels[key] ?? key), el("strong", {}, format(value))))) : null,
+    rampLengths(values),
     control,
     listed?.length ? table(["超高原表", "表列值 (%) 或路拱"],
       listed.map(([key, value]) => [{ eMin: "容許值", eRec: "建議值", eCell: "市區表列值" }[key], format(value)])) : null,
@@ -103,6 +104,19 @@ export function calculation(main, db, operation) {
     const title = name === "maximumPct" ? maximumPctLabel : label(name);
     return [name, value, control, el("label", { class: typeof value === "object" ? "wide" : "" }, title, control)];
   });
+  const rampReference = operation === "ramp" ? rampReferencePanel(db, initial) : null;
+  const rampFigureFields = fields.filter(([name]) => ["direction", "layout", "laneCount"].includes(name));
+  if (rampReference) {
+    for (const [, , control] of rampFigureFields) {
+      control.addEventListener("change", () => {
+        const selected = Object.fromEntries(rampFigureFields.map(([name, value, field]) => [name, readField(value, field)]));
+        rampReference.update(selected);
+        last = undefined;
+        exportResult.disabled = true;
+        target.replaceChildren(el("p", { class: "muted" }, "匝道配置已變更，請重新計算。"));
+      });
+    }
+  }
   const runoffValues = initial.runoff ? { ...initial.runoff, crownReversal: false } : null;
   const runoffToggle = runoffValues && optionControl("includeRunoff", true);
   const runoffFields = runoffValues && Object.entries(runoffValues).map(([name, value]) =>
@@ -144,6 +158,7 @@ export function calculation(main, db, operation) {
       const effectiveInput = { ...inputs, ...overrides };
       validateMaximumPct(db, operation, effectiveInput);
       last = operations[operation](db, effectiveInput);
+      rampReference?.update(last.input);
       target.replaceChildren(showResult(last));
       exportResult.disabled = false;
     } catch (error) {
@@ -167,9 +182,10 @@ export function calculation(main, db, operation) {
     el("h2", {}, "設計輸入"),
     el("div", { class: "form-fields" }, fields.map((field) => field[3])),
     runoffSection,
+    runoffSection ? pageDiagram("runoff", "超高漸變橫斷面") : null,
     details("其他引擎欄位", el("div", {}, el("p", { class: "muted" }, "依 API 欄名填寫 JSON，可補上實設值或例外條件。相同欄位以本區為準。"), extra)),
     el("div", { class: "tools spaced" }, el("button", { class: "action", type: "submit" }, "計算與檢核"), loadSample));
-  main.replaceChildren(heading(title, group), pageDiagram(operation), el("div", { class: "grid" }, useForm,
+  main.replaceChildren(heading(title, group), rampReference?.panel ?? pageDiagram(operation), el("div", { class: "grid" }, useForm,
     el("section", { class: "card" }, el("div", { class: "card-heading" }, el("h2", {}, "計算結果"), exportResult), target)));
   calculate();
 }

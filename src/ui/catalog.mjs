@@ -1,5 +1,4 @@
 import { toCsv } from "../batch.mjs?v=1.1.0";
-import { pageDiagram } from "./diagrams.mjs";
 import { action, details, download, el, format, heading, sourceLinks, table } from "./dom.mjs";
 
 const topicLabels = { horizontal: "平曲線", superelevation: "超高", vertical: "縱面線形", ramp: "匝道", "cross-section": "橫斷面" };
@@ -90,7 +89,7 @@ export function catalogPage(main, db, datasets) {
   selectTopic.addEventListener("change", filter);
   recordSelect.addEventListener("change", renderRecord);
   main.replaceChildren(heading("規範速查", "公路路線設計規範", "查閱規範表列值、條文與公式，並定位公報原頁。"),
-    pageDiagram("catalog"), el("div", { class: "deck" }, el("section", { class: "card form-fields search-grid" },
+    el("div", { class: "deck" }, el("section", { class: "card form-fields search-grid" },
       el("label", {}, "主題", selectTopic), el("label", {}, "表號、條號或關鍵字", query),
       el("label", { class: "wide" }, "規範記錄", recordSelect)), target));
   filter();

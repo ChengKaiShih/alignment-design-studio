@@ -1,11 +1,10 @@
 import { batchSummary, fromMatrix, normalizeRows, parseDelimited, runBatch, toCsv } from "../batch.mjs?v=1.1.0";
 import { parseLandXml } from "../landxml.mjs";
 import { readWorkbook, writeWorkbook } from "../workbook.mjs";
-import { config, samples } from "./config.mjs";
+import { config, samples } from "./config.mjs?v=1.2.0";
 import { action, details, download, el, heading, pill, table } from "./dom.mjs";
-import { showResult } from "./calculation.mjs?v=1.1.0";
+import { showResult } from "./calculation.mjs?v=1.2.0";
 import { validateMaximumPct } from "../maximum-superelevation.mjs";
-import { pageDiagram } from "./diagrams.mjs";
 import { maximumPctLabel, maximumPctSelect, updateMaximumPctSelect } from "./maximum-pct-select.mjs";
 
 const limit = 10000;
@@ -114,7 +113,7 @@ export function batchPage(main, db) {
 
   const template = templateRows(samples);
   main.replaceChildren(heading("批次檢核", "資料交換", "匯入多筆線形資料，檢查結果並保留每筆的規範依據。"),
-    pageDiagram("batch"), el("div", { class: "deck" }, el("section", { class: "card" },
+    el("div", { class: "deck" }, el("section", { class: "card" },
       el("div", { class: "card-heading" }, el("h2", {}, "匯入資料"), el("div", { class: "tools" },
         action("CSV 範本", () => download("alignment-template.csv", toCsv(template), "text/csv;charset=utf-8"), true),
         action("Excel 範本", () => download("alignment-template.xlsx", writeWorkbook(template)), true),

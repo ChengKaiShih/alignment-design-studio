@@ -88,7 +88,6 @@ footer{max-width:1440px;margin:auto;padding:12px 24px;text-align:right;font-size
 .diagram-line { fill: none; stroke: #1e518e; stroke-width: 2.5; stroke-linejoin: round; }
 .diagram-guide { fill: none; stroke: #507297; stroke-width: 1.6; stroke-dasharray: 5 4; }
 .diagram-point { fill: #a4540d; }
-.diagram-accent { fill: #d2e9ff; }
 
 .page-diagram figcaption {
   font-size: .875rem;
@@ -96,3 +95,10 @@ footer{max-width:1440px;margin:auto;padding:12px 24px;text-align:right;font-size
   max-width: 64ch;
   color: var(--muted);
 }
+
+.diagram-highlight { fill: none; stroke: #08767e; stroke-width: 4; stroke-linecap: round; }
+.page-diagram svg text { paint-order: stroke fill; stroke: #eef5ff; stroke-width: 3px; stroke-linejoin: round; }
+.ramp-reference img { display: block; width: min(100%, 900px); height: auto; margin-inline: auto; }
+.ramp-reference figcaption { margin-top: 8px; text-align: center; }
+.ramp-lengths td:nth-child(2) { text-align: right; }
+.ramp-lengths td:last-child { min-width: 14em; max-width: 29em; }

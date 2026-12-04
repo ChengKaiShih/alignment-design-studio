@@ -2,17 +2,12 @@ import { details, el } from "./dom.mjs";
 
 const diagrams = {
   horizontal: {
-    caption: "PI 是兩切線的交點。交角 θ 由切線延長方向量起，R 由圓心量到圓曲線，同一組線形可有入口及出口兩段緩和曲線。",
-    line: "M46 144H105 C133 144 154 142 174 137 C221 126 252 109 290 83 C308 70 324 60 347 45 L412 3",
-    guide: "M105 144H195 L347 45 M195 144H276 M241 144 Q244 130 234 119 M259 212L216 123",
-    points: [[195, 144], [259, 212]],
-    text: [[175, 169, "PI"], [254, 132, "θ"], [223, 179, "R"], [55, 117, "入口 Ls"], [353, 81, "出口 Ls"]],
-  },
-  "spiral-matrix": {
-    caption: "橫列是設計速率，直欄是半徑。每組速率與半徑各自計算緩和曲線長 Ls 及參數 A。",
-    line: "M155 62H455V202H155Z M155 105H455 M155 154H455 M268 62V202 M368 62V202",
-    accent: "M270 107H366V152H270Z",
-    text: [[187, 91, "R₁"], [301, 91, "R₂"], [402, 91, "R₃"], [58, 136, "速率 V₁"], [58, 185, "速率 V₂"], [290, 138, "Ls、A"]],
+    caption: "R 從圓心量至圓曲線。θ 是入線前進延長方向與出線方向之間的角度。藍色兩段為入口與出口緩和曲線，Ls 沿各段線形量測。",
+    line: "M25 213H105 M220 200 A177 177 0 0 0 272 172 M345 83L390 14",
+    colored: "M105 213 C148 213 190 210 220 200 M272 172 C300 149 327 111 345 83",
+    guide: "M105 213H338 M260 213L345 83 M309 213 A49 49 0 0 0 287 172 M163 33L245 189 M143 187L161 211 M370 133L321 117",
+    points: [[105, 213], [220, 200], [272, 172], [345, 83], [260, 213], [163, 33]],
+    text: [[65, 181, "入口 Ls"], [374, 139, "出口 Ls"], [214, 111, "R"], [306, 190, "θ"], [248, 238, "PI"], [171, 30, "圓心"]],
   },
   superelevation: {
     caption: "同一行車方向的橫斷面。正常路拱兩側各有橫坡，超高斷面則依旋轉配置形成向彎道內側的橫坡。",
@@ -22,25 +17,20 @@ const diagrams = {
     text: [[98, 75, "正常路拱"], [344, 75, "超高斷面"], [67, 178, "內側"], [176, 178, "外側"], [279, 178, "內側"], [439, 178, "外側"], [388, 127, "e"]],
   },
   runoff: {
-    caption: "展開示意超高漸變兩端的橫斷面。Le 沿路線量測，B 是縱坡基線至最外側車道邊線的橫向距離。",
-    line: "M44 139L124 119L209 140 M304 145L384 119L473 91",
-    guide: "M124 119V207 M384 119V207 M124 197H384 M473 91V161 M384 153H473",
-    points: [[124, 119], [384, 119]],
-    text: [[63, 88, "起點橫坡"], [329, 82, "終點橫坡"], [36, 175, "旋轉基線"], [246, 222, "Le"], [419, 178, "B"]],
+    caption: "兩個橫斷面沿相同方向觀看。PGL 為縱坡基線，W 是單一車道寬，B 從 PGL 橫向量至最外側車道邊線。圖例以往右抬高為正，兩端均沿同一方向讀橫坡。",
+    viewBox: "0 0 520 236",
+    line: "M27 124L82 105L229 131 M286 128L341 105L488 70",
+    guide: "M82 105H229 M341 105H488 M82 105V212 M341 105V212 M148 117V171 M229 131V212 M488 70V212 M82 165H148 M82 204H229 M341 204H488 M219 147L229 131 M473 52L488 70",
+    points: [[82, 105], [148, 117], [229, 131], [341, 105], [488, 70]],
+    text: [[27, 35, "起點橫斷面"], [286, 35, "終點橫斷面"], [106, 99, "起點 −2%"], [369, 126, "終點 +6%"], [31, 158, "PGL"], [289, 158, "PGL"], [103, 185, "W"], [144, 225, "B"], [405, 225, "B"], [151, 159, "外側邊線"], [393, 54, "外側邊線"]],
   },
   vertical: {
-    caption: "PVI 為兩縱坡切線交點。PVC 與 PVT 是豎曲線的起、終點，兩者的樁號差為 Lv。",
+    caption: "PVC 與 PVT 是豎曲線的起、終點，樁號差為 Lv。PVI 是 G1 與 G2 兩縱坡切線的交點。",
+    viewBox: "0 0 520 260",
     line: "M46 72L131 122 Q255 195 389 120 L474 72",
-    guide: "M131 122L255 195 389 120 M131 122V214 M389 120V214 M131 205H389",
+    guide: "M131 122L255 195 389 120 M131 129V228 M389 127V228 M131 221H389",
     points: [[131, 122], [255, 195], [389, 120]],
-    text: [[77, 60, "G1"], [423, 60, "G2"], [80, 126, "PVC"], [264, 191, "PVI"], [399, 123, "PVT"], [244, 229, "Lv"]],
-  },
-  ramp: {
-    caption: "以出口為例，主線旁配置減速車道，再分離至匝道。鼻端與變速車道的長度符號依出入口及配置型式判定。",
-    line: "M43 72H475 M43 126H475 M100 126L160 156H311 Q369 156 463 204",
-    guide: "M160 159V202 M309 162V202 M160 194H309",
-    points: [[310, 156]],
-    text: [[60, 58, "主線"], [196, 183, "減速車道"], [292, 145, "鼻端"], [397, 171, "出口匝道"]],
+    text: [[77, 66, "G1"], [423, 64, "G2"], [78, 142, "PVC"], [265, 198, "PVI"], [400, 140, "PVT"], [244, 246, "Lv"]],
   },
   "ramp-width": {
     caption: "匝道寬度查表的半徑，以圓心量到行車道內緣。車道寬在內外緣間沿橫向量測。",
@@ -86,16 +76,7 @@ const diagrams = {
     guide: "M45 94H481 M265 123Q316 126 373 144H481 M66 221L214 156",
     text: [[57, 51, "主線"], [73, 193, "支線"], [377, 52, "匯流後"]],
   },
-  catalog: {
-    caption: "先以主題、關鍵字或表號找到規範記錄，再用該表的索引欄縮小範圍。",
-    line: "M36 74H166V151H36Z M194 74H324V151H194Z M352 74H482V151H352Z M167 111H193 M325 111H351",
-    text: [[60, 119, "主題搜尋"], [218, 119, "選擇原表"], [376, 119, "篩選表列"]],
-  },
-  batch: {
-    caption: "匯入檔案後先核對預覽，執行批次檢核，再查看每筆結果或匯出。識別碼用來追溯各筆輸入。",
-    line: "M36 74H166V151H36Z M194 74H324V151H194Z M352 74H482V151H352Z M167 111H193 M325 111H351",
-    text: [[60, 119, "匯入資料"], [218, 119, "執行檢核"], [376, 119, "查看結果"]],
-  },
+
 };
 
 function svgElement(tag, attributes, content) {
@@ -105,16 +86,17 @@ function svgElement(tag, attributes, content) {
   return element;
 }
 
-export function pageDiagram(page) {
-  const { caption, line, guide, points = [], accent, text } = diagrams[page];
-  const image = svgElement("svg", { viewBox: "0 0 520 235", "aria-hidden": "true", focusable: "false" });
-  if (accent) image.append(svgElement("path", { class: "diagram-accent", d: accent }));
+export function pageDiagram(page, title = "幾何簡圖") {
+  if (!Object.hasOwn(diagrams, page)) return null;
+  const { caption, line, guide, points = [], colored, text, viewBox = "0 0 520 250" } = diagrams[page];
+  const image = svgElement("svg", { viewBox, "aria-hidden": "true", focusable: "false" });
   image.append(svgElement("path", { class: "diagram-line", d: line }));
+  if (colored) image.append(svgElement("path", { class: "diagram-highlight", d: colored }));
   if (guide) image.append(svgElement("path", { class: "diagram-guide", d: guide }));
   image.append(...points.map(([cx, cy]) => svgElement("circle", { cx, cy, r: 4, class: "diagram-point" })));
   image.append(...text.map(([x, y, string]) => svgElement("text", { x, y }, string)));
 
-  const panel = details("操作簡圖（Beta）", el("figure", { class: "page-diagram" },
+  const panel = details(title, el("figure", { class: "page-diagram" },
     image, el("figcaption", {}, caption, " 示意圖未按比例繪製。")));
   panel.className = "card diagram-panel";
   return panel;
