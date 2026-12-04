@@ -49,7 +49,9 @@ export function rampReferencePanel(db, inputs) {
     const { figure, page, pdfPage, file, name } = reference;
     const imageUrl = new URL(`./ramp-figures/${file}`, import.meta.url).href;
     const { pdfUrl } = db.reference("r.sd");
-    region.replaceChildren(el("figure", { class: "page-diagram" },
+    region.replaceChildren(el("div", { class: "figure-tools" },
+      el("a", { href: imageUrl, target: "_blank", rel: "noopener" }, "放大原圖")),
+      el("figure", { class: "page-diagram" },
       el("a", { href: imageUrl, target: "_blank", rel: "noopener", "aria-label": `放大${name}原圖` },
         el("img", { src: imageUrl, alt: `${name}，圖 ${figure}` })),
       el("figcaption", {}, `${name} · 115 年 7 月版圖 ${figure} · 第 ${page} 頁`,

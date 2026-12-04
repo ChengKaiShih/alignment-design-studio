@@ -1,13 +1,18 @@
 import { details, el } from "./dom.mjs";
+import { figureDialog } from "./figure-dialog.mjs";
 
 const diagrams = {
   horizontal: {
-    caption: "R 從圓心量至圓曲線。θ 是入線前進延長方向與出線方向之間的角度。藍色兩段為入口與出口緩和曲線，Ls 沿各段線形量測。",
-    line: "M25 213H105 M220 200 A177 177 0 0 0 272 172 M345 83L390 14",
-    colored: "M105 213 C148 213 190 210 220 200 M272 172 C300 149 327 111 345 83",
-    guide: "M105 213H338 M260 213L345 83 M309 213 A49 49 0 0 0 287 172 M163 33L245 189 M143 187L161 211 M370 133L321 117",
-    points: [[105, 213], [220, 200], [272, 172], [345, 83], [260, 213], [163, 33]],
-    text: [[65, 181, "入口 Ls"], [374, 139, "出口 Ls"], [214, 111, "R"], [306, 190, "θ"], [248, 238, "PI"], [171, 30, "圓心"]],
+    caption: "沿行車方向依序經過 TS（直緩）、SC（緩圓）、CS（圓緩）、ST（緩直）。Ls 沿各段緩和曲線量測；Δ 由入線前進延長方向轉至出線方向。",
+    viewBox: "0 -47 500 253",
+    line: "M45 153H125 M346.3 30.4L373 -12",
+    curve: "M214.4 145.5 A178 178 0 0 0 292.5 102.2",
+    colored: "M125 153L132.5 153 140 153 147.5 152.9 155 152.7 162.5 152.5 170 152.1 177.5 151.5 184.9 150.8 192.4 149.8 199.8 148.6 207.1 147.2 214.4 145.5 M292.5 102.2L297.8 96.9 302.9 91.5 307.9 85.8 312.6 80 317.2 74.1 321.6 68 325.9 61.9 330.1 55.7 334.2 49.4 338.3 43.1 342.3 36.7 346.3 30.4",
+    guide: "M125 153H325 M269.6 153L346.3 30.4 M311 153A41.4 41.4 0 0 0 292 118 M169.9 -26.9L256.2 128.8",
+    dimensions: "M125 159V184 M214.4 151V184 M125 179L168 179L214.4 172 M120 179H130 M210 173L219 171 M295 108L362 151 M351 32L416 75 M359 148L413 72 M355 145L363 151 M410 69L418 75",
+    points: [[125, 153], [214.4, 145.5], [292.5, 102.2], [346.3, 30.4], [269.6, 153], [169.9, -26.9]],
+    text: [[109, 137, "TS"], [201, 129, "SC"], [262, 96, "CS"], [310, 32, "ST"], [255, 177, "PI"],
+      [315, 136, "Δ"], [216, 57, "半徑 R"], [181, -28, "圓心"], [132, 201, "入口 Ls"], [389, 126, "出口 Ls"]],
   },
   superelevation: {
     caption: "同一行車方向的橫斷面。正常路拱兩側各有橫坡，超高斷面則依旋轉配置形成向彎道內側的橫坡。",
@@ -25,12 +30,14 @@ const diagrams = {
     text: [[27, 35, "起點橫斷面"], [286, 35, "終點橫斷面"], [106, 99, "起點 −2%"], [369, 126, "終點 +6%"], [31, 158, "PGL"], [289, 158, "PGL"], [103, 185, "W"], [144, 225, "B"], [405, 225, "B"], [151, 159, "外側邊線"], [393, 54, "外側邊線"]],
   },
   vertical: {
-    caption: "PVC 與 PVT 是豎曲線的起、終點，樁號差為 Lv。PVI 是 G1 與 G2 兩縱坡切線的交點。",
-    viewBox: "0 0 520 260",
-    line: "M46 72L131 122 Q255 195 389 120 L474 72",
-    guide: "M131 122L255 195 389 120 M131 129V228 M389 127V228 M131 221H389",
+    caption: "PVI 是兩條坡度切線交點。g₂ − g₁ 是坡度代數差，Lᵥ 是 PVC 至 PVT 的樁號差。K 為每變化一個百分點所需的曲線長度。",
+    viewBox: "28 35 460 224",
+    line: "M131 122Q255 195 389 120",
+    guide: "M46 72L255 195 474 72",
+    dimensions: "M131 129V222 M389 127V222 M131 215H389 M126 215H136 M384 215H394",
     points: [[131, 122], [255, 195], [389, 120]],
-    text: [[77, 66, "G1"], [423, 64, "G2"], [78, 142, "PVC"], [265, 198, "PVI"], [400, 140, "PVT"], [244, 246, "Lv"]],
+    text: [[66, 65, "起點縱坡 g₁"], [351, 65, "終點縱坡 g₂"], [78, 146, "PVC"], [266, 199, "PVI"],
+      [402, 141, "PVT"], [204, 239, "豎曲線長度 Lᵥ"]],
   },
   "ramp-width": {
     caption: "匝道寬度查表的半徑，以圓心量到行車道內緣。車道寬在內外緣間沿橫向量測。",
@@ -40,11 +47,16 @@ const diagrams = {
     text: [[246, 182, "圓心"], [184, 146, "R 內緣"], [46, 65, "車道寬"], [259, 77, "行車道內緣"], [259, 34, "行車道外緣"]],
   },
   "ramp-spacing": {
-    caption: "以出口接入口為例，沿主線方向量兩鼻端間距。其他排列在選單指定。",
-    line: "M42 64H476 M42 112H476 M123 112Q157 112 194 160L217 190 M300 185L337 146Q362 112 395 112",
-    guide: "M123 116V158 M395 116V158 M123 149H395",
-    points: [[123, 112], [395, 112]],
-    text: [[71, 98, "出口鼻端"], [352, 98, "入口鼻端"], [214, 143, "鼻端間距"]],
+    caption: "依 TxDOT Roadway Design Manual 圖 15-22 的鼻端幾何重繪。",
+    viewBox: "0 0 550 262",
+    road: "M24 65H520V109H330V132C407 149 476 176 520 197V239C474 214 371 172 291 146Q221 115 158 108H24Z",
+    gore: "M158 108H330V132Q230 113 158 108Z",
+    line: "M24 65H520 M24 108H520 M158 108Q230 113 330 132L520 197 M24 151H158Q225 152 291 174L520 239 M330 108V132",
+    guide: "M24 87H520 M181 130Q284 145 456 205 M185 111L187 108 M205 114L211 108 M226 117L235 108 M248 121L259 108 M270 124L283 108 M293 127L307 108 M316 131L329 111",
+    dimensions: "M158 108L140 37H65 M330 120L380 39H511 M247 117L234 169H308 M440 108L418 55",
+    points: [[330, 120], [158, 108, "nose-painted"]],
+    text: [[42, 59, "主線 →"], [48, 28, "標線鼻端"], [376, 29, "實體鼻端"], [382, 56, "行車道邊線"],
+      [333, 202, "出口匝道 →"], [168, 196, "槽化標線區"]],
   },
   "cross-section": {
     caption: "在橫斷面上分清行車道與路肩。左右位置應依行車方向及圖面所採橫斷面確認。",
@@ -86,18 +98,35 @@ function svgElement(tag, attributes, content) {
   return element;
 }
 
-export function pageDiagram(page, title = "幾何簡圖") {
-  if (!Object.hasOwn(diagrams, page)) return null;
-  const { caption, line, guide, points = [], colored, text, viewBox = "0 0 520 250" } = diagrams[page];
+function drawing(page) {
+  const { caption, road, gore, line, curve, guide, dimensions, points = [], colored, text, viewBox = "0 0 520 250" } = diagrams[page];
   const image = svgElement("svg", { viewBox, "aria-hidden": "true", focusable: "false" });
-  image.append(svgElement("path", { class: "diagram-line", d: line }));
-  if (colored) image.append(svgElement("path", { class: "diagram-highlight", d: colored }));
-  if (guide) image.append(svgElement("path", { class: "diagram-guide", d: guide }));
-  image.append(...points.map(([cx, cy]) => svgElement("circle", { cx, cy, r: 4, class: "diagram-point" })));
+  for (const [className, d] of [["diagram-road", road], ["diagram-gore", gore], ["diagram-line", line], ["diagram-highlight", colored],
+    ["diagram-curve", curve], ["diagram-guide", guide], ["diagram-dimension", dimensions]]) {
+    if (d) image.append(svgElement("path", { class: className, d }));
+  }
+  image.append(...points.map(([cx, cy, className = "diagram-point"]) => svgElement("circle", { cx, cy, r: 4, class: className })));
   image.append(...text.map(([x, y, string]) => svgElement("text", { x, y }, string)));
+  const noseNotice = page === "ramp-spacing" ? [
+    el("p", {}, "交通部《公路路線設計規範》於連續匝道鼻端間距相關條文中，未明確圖示鼻端量測基準。本圖參考美國道路設計手冊之鼻端幾何定義繪製，供工程人員辨識參考，非交通部規範原圖。"),
+    el("a", { href: "https://www.txdot.gov/content/txdotoms/us/en/manuals/des/rdw/chapter-15-grade-separations-and-interchanges-/15-7-ramps---direct-connectors-/15-7-3-ramp-geometrics.html",
+      target: "_blank", rel: "noopener noreferrer" }, "TxDOT Roadway Design Manual · 圖 15-22"),
+  ] : [];
+  return el("figure", { class: `page-diagram diagram-${page}` },
+    image, el("figcaption", {}, caption, " 示意圖未按比例繪製。", ...noseNotice));
+}
 
-  const panel = details(title, el("figure", { class: "page-diagram" },
-    image, el("figcaption", {}, caption, " 示意圖未按比例繪製。")));
+export function pageDiagram(page, title = "幾何簡圖", inline = false) {
+  if (!Object.hasOwn(diagrams, page) || page === "ramp-spacing") return null;
+  const enlarge = figureDialog("放大", title, drawing(page));
+  if (inline) return el("section", { class: "card figure-card" },
+    el("div", { class: "card-heading" }, el("h2", {}, title), enlarge), drawing(page));
+
+  const panel = details(title, el("div", {}, el("div", { class: "figure-tools" }, enlarge), drawing(page)));
   panel.className = "card diagram-panel";
   return panel;
+}
+
+export function noseReference() {
+  return figureDialog("參考圖例", "出口匝道鼻端辨識", drawing("ramp-spacing"));
 }

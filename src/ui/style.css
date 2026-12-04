@@ -102,3 +102,61 @@ footer{max-width:1440px;margin:auto;padding:12px 24px;text-align:right;font-size
 .ramp-reference figcaption { margin-top: 8px; text-align: center; }
 .ramp-lengths td:nth-child(2) { text-align: right; }
 .ramp-lengths td:last-child { min-width: 14em; max-width: 29em; }
+
+main { padding-block-start: 20px; }
+.hero { align-items: center; margin-bottom: 15px; }
+.hero h1 { margin-bottom: 5px; }
+.calculation-grid { gap: 12px; }
+.calculation-grid .card { padding: 14px; }
+.calculation-grid .card-heading { margin-bottom: 8px; }
+.calculation-grid .form-fields { gap: 8px 12px; }
+.calculation-grid .form-fields input:not([type="checkbox"]), .calculation-grid .form-fields select { padding-block: 5px; }
+.calculation-grid .tools.spaced { margin-top: 9px; }
+.calculation-grid .kpis { gap: 5px; margin: 7px 0; grid-template-columns: repeat(auto-fit, minmax(126px, 1fr)); }
+.calculation-grid .kpi { padding: 7px; }
+.calculation-grid .kpi span { font-size: .78rem; }
+.with-figure .calculation-results { grid-column: 1 / -1; }
+
+.figure-card .page-diagram { margin: 0; padding: 5px 8px; }
+.figure-card .diagram-horizontal svg { max-height: 210px; }
+.figure-card .diagram-vertical svg { max-height: 178px; }
+.figure-control { display: inline-flex; flex-shrink: 0; }
+.figure-control button { padding: 4px 9px; }
+.figure-tools { display: flex; justify-content: flex-end; margin-top: 4px; }
+.figure-dialog { width: min(910px, calc(100% - 24px)); max-height: calc(100% - 24px); border: 1px solid var(--line); border-radius: 12px; padding: 14px; color: inherit; overflow: auto; }
+.figure-dialog::backdrop { background: #0e254b73; }
+.figure-dialog .page-diagram svg { max-width: 800px; max-height: min(62vh, 490px); }
+.figure-dialog .page-diagram figcaption { max-width: 72ch; }
+.page-diagram .diagram-line { stroke: #53657b; }
+.diagram-highlight { stroke: #245ea6; }
+.diagram-curve { fill: none; stroke: #08767e; stroke-width: 4; }
+.diagram-dimension { fill: none; stroke: #52708d; stroke-width: 1.45; }
+.diagram-road { fill: #e0e8ef; }
+.diagram-gore { fill: #d7ecee; }
+.nose-painted { fill: #08767e; }
+.ramp-reference .figure-tools { justify-content: flex-end; }
+
+.runoff-canvas { background: #eef5ff; border: 1px solid #deebfc; border-radius: 8px; }
+.runoff-canvas svg { display: block; margin-inline: auto; width: 100%; height: auto; max-height: 132px; }
+.runoff-canvas svg + svg { max-height: 99px; border-top: 1px solid #dce5f0; }
+.runoff-canvas text { font: 15px system-ui, sans-serif; fill: #183c66; }
+.runoff-plane { fill: #a9b5c855; stroke: #6c7b8e; stroke-dasharray: 6 4; }
+.runoff-road { fill: #77c4bf75; stroke: #137d79; stroke-width: 1.5; }
+.runoff-edge { fill: none; stroke: #137d79; stroke-width: 2.5; }
+.runoff-axis { fill: none; stroke: #af5b08; stroke-width: 3; }
+.runoff-section { fill: none; stroke: #12529e; stroke-width: 3; stroke-linecap: round; }
+.runoff-flat-line { fill: none; stroke: #556579; stroke-dasharray: 5 4; stroke-width: 1.5; }
+.runoff-slider { display: flex; align-items: center; gap: 10px; font-size: .875rem; }
+.runoff-slider input { flex: 1; accent-color: #194a88; }
+.runoff-view output { display: block; font-size: .875rem; font-weight: 700; margin-top: 4px; }
+.runoff-view p { margin: 3px 0; }
+.figure-dialog .runoff-canvas svg { max-height: 265px; }
+.figure-dialog .runoff-canvas svg + svg { max-height: 195px; }
+.engineering-guide { padding-inline: 4px; }
+.engineering-guide p { margin: 5px 0; }
+.engineering-guide code { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (max-width: 735px) {
+  .calculation-grid .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .runoff-canvas svg, .runoff-canvas svg + svg { max-height: none; }
+}

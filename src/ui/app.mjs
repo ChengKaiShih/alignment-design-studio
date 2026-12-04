@@ -1,8 +1,8 @@
 import { createStandards } from "../engine/index.mjs";
-import { batchPage } from "./batch-page.mjs?v=1.2.0-r2";
-import { calculation } from "./calculation.mjs?v=1.2.0-r2";
+import { batchPage } from "./batch-page.mjs?v=1.3.0";
+import { calculation } from "./calculation.mjs?v=1.3.0";
 import { catalogPage } from "./catalog.mjs?v=1.2.0";
-import { config } from "./config.mjs?v=1.2.0";
+import { config } from "./config.mjs?v=1.3.0";
 import { el } from "./dom.mjs";
 
 const main = document.querySelector("#main");

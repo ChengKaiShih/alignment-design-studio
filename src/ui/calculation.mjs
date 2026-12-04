@@ -1,9 +1,11 @@
 import { operations } from "../batch.mjs?v=1.1.0";
 import { validateMaximumPct } from "../maximum-superelevation.mjs";
-import { pageDiagram } from "./diagrams.mjs?v=1.2.0";
-import { rampLengths, rampReferencePanel } from "./ramp-reference.mjs";
+import { noseReference, pageDiagram } from "./diagrams.mjs?v=1.3.0";
+import { engineeringGuide, pagePurpose } from "./engineering-guide.mjs";
+import { crossfallSigns, runoffFigure } from "./runoff-figure.mjs";
+import { rampLengths, rampReferencePanel } from "./ramp-reference.mjs?v=1.3.0";
 import { maximumPctLabel, maximumPctSelect, updateMaximumPctSelect } from "./maximum-pct-select.mjs";
-import { config, label } from "./config.mjs?v=1.2.0";
+import { config, label } from "./config.mjs?v=1.3.0";
 import { action, details, download, el, format, heading, pill, sourceLinks, table } from "./dom.mjs";
 
 const valueLabels = {
@@ -50,15 +52,22 @@ function intersperseLinks(links) {
   return links.flatMap((link, index) => index ? [", ", link] : [link]);
 }
 
-export function showResult(output) {
+export function showResult(output, includeSources = true) {
   if (Array.isArray(output)) return table(["設計速率 (km/h)", "R (m)", "最小 Ls (m)", "最小 A (m)", "建議 Ls (m)", "建議 A (m)", "狀態"], output.map((row) => [
     row.input.speed, row.input.radius, format(row.values.spiralMinimum.lengthM), format(row.values.spiralMinimum.parameterM),
     format(row.values.spiralRecommended.lengthM), format(row.values.spiralRecommended.parameterM), pill(row.status),
   ]));
   const { values, checks, issues, status, trace } = output;
   const metrics = Object.entries(values).filter(([key]) => Object.hasOwn(valueLabels, key));
+  const metricLabels = values.deltaE === undefined ? valueLabels : {
+    ...valueLabels,
+    minimumM: "容許最短漸變長度 Lₑ (m)",
+    recommendedM: "建議漸變長度 Lₑ (m)",
+    deltaE: "橫坡變化量 Δe（比值）",
+  };
   if (values.spiralMinimum) metrics.splice(1, 0, ["容許 Ls (m)", values.spiralMinimum.lengthM], ["對應 A (m)", values.spiralMinimum.parameterM], ["建議 Ls (m)", values.spiralRecommended.lengthM]);
-  if (values.curve) metrics.unshift(["控制最短豎曲線長 (m)", values.curve.minimumM]);
+  if (values.curve) metrics.unshift(["控制最短豎曲線長度 Lᵥ (m)", values.curve.minimumM],
+    ["容許 K (m／百分點)", values.curve.kMin], ["建議 K (m／百分點)", values.curve.kRec]);
   for (const [key, value] of Object.entries(values.formulaCandidate ?? {})) {
     const names = { displayMinimumPct: "公式容許超高 (%)", displayRecommendedPct: "公式建議超高 (%)", displayPct: "市區公式超高 (%)", crown: "公式路拱" };
     if (names[key]) metrics.push([names[key], value]);
@@ -80,7 +89,7 @@ export function showResult(output) {
   const summary = el("div", {},
     pill(status),
     metrics.length ? el("div", { class: "kpis" }, metrics.map(([key, value]) => el("div", { class: "kpi" },
-      el("span", {}, valueLabels[key] ?? key), el("strong", {}, format(value))))) : null,
+      el("span", {}, metricLabels[key] ?? key), el("strong", {}, key === "type" ? ({ crest: "凸型", sag: "凹型", none: "等坡" }[value] ?? format(value)) : format(value))))) : null,
     rampLengths(values),
     control,
     listed?.length ? table(["超高原表", "表列值 (%) 或路拱"],
@@ -89,7 +98,7 @@ export function showResult(output) {
     checks.length ? details("比較與檢核結果", table(["檢核項目", "實設值", "條件", "門檻", "結果"],
       checks.map((check) => [check.id, `${format(check.actual)} ${check.unit}`, check.operator,
         `${format(check.limit)} ${check.unit}`, pill(check.status)]))) : null,
-    refs.size ? details("規範來源", el("ul", { class: "source-list" }, [...refs.values()].map((source) =>
+    includeSources && refs.size ? details("規範來源", el("ul", { class: "source-list" }, [...refs.values()].map((source) =>
       el("li", {}, `${source.reference} · ${source.recordId} · `, intersperseLinks(sourceLinks(source)))))) : null,
     details("完整數值與計算追溯", el("pre", {}, JSON.stringify(output, null, 2))));
   return summary;
@@ -101,7 +110,10 @@ export function calculation(main, db, operation) {
   const exportResult = action("下載計算 JSON", () => download(`${operation}-result.json`, JSON.stringify(last, null, 2)), true);
   const fields = Object.entries(initial).filter(([name]) => name !== "runoff").map(([name, value]) => {
     const control = name === "maximumPct" ? maximumPctSelect() : optionControl(name, value, choices[name]);
-    const title = name === "maximumPct" ? maximumPctLabel : label(name);
+    const title = name === "maximumPct" ? maximumPctLabel
+      : operation === "vertical" && name === "lengthM" ? "實設豎曲線長度 Lᵥ (m)"
+      : operation === "ramp-spacing" && name === "actualM" ? "實設鼻端間距 (m)"
+      : label(name);
     return [name, value, control, el("label", { class: typeof value === "object" ? "wide" : "" }, title, control)];
   });
   const rampReference = operation === "ramp" ? rampReferencePanel(db, initial) : null;
@@ -121,14 +133,24 @@ export function calculation(main, db, operation) {
   const runoffToggle = runoffValues && optionControl("includeRunoff", true);
   const runoffFields = runoffValues && Object.entries(runoffValues).map(([name, value]) =>
     [name, value, optionControl(name, value)]);
-  const runoffSection = runoffFields && el("details", { open: true },
+  const runoffSection = runoffFields && el("details", { open: operation !== "horizontal" },
     el("summary", {}, "超高漸變條件"),
     el("label", { class: "check-label" }, runoffToggle, "納入超高漸變長度"),
     el("div", { class: "form-fields" }, runoffFields.map(([name, , control]) =>
-      el("label", {}, label(name), control))));
+      el("label", {}, label(name), control))),
+    el("p", { class: "muted", id: "crossfall-signs" }, crossfallSigns),
+    operation === "horizontal" ? pageDiagram("runoff", "超高漸變橫斷面") : null);
   if (runoffToggle) runoffToggle.addEventListener("change", () => {
     for (const [, , control] of runoffFields) control.disabled = !runoffToggle.checked;
   });
+  const runoffNames = ["startCrossfallPct", "endCrossfallPct", "edgeOffsetM", "laneWidthM"];
+  const rolloutFields = operation === "runoff" ? runoffNames.map((key) => fields.find(([name]) => name === key)) : [];
+  const runoffIllustration = rolloutFields.length ? runoffFigure(() =>
+    rolloutFields.map(([, initial, control]) => readField(initial, control))) : null;
+  for (const [, , control] of rolloutFields) control.addEventListener("input", runoffIllustration.update);
+  for (const [name, , control] of [...rolloutFields, ...(runoffFields ?? [])]) {
+    if (name === "startCrossfallPct" || name === "endCrossfallPct") control.setAttribute("aria-describedby", "crossfall-signs");
+  }
   const extra = el("textarea", { rows: 4, placeholder: '{ "actualM": 180 }', "aria-label": "其他引擎欄位 JSON", spellcheck: "false" });
   let last;
   const maximumControl = fields.find(([name]) => name === "maximumPct")?.[2];
@@ -147,7 +169,11 @@ export function calculation(main, db, operation) {
     });
     maximumControl.addEventListener("change", requestRecalculation);
   }
+  const runoffResultStatus = operation === "runoff"
+    ? el("p", { class: "muted", role: "status", hidden: true }, "設計輸入已變更，目前顯示上次計算結果。")
+    : null;
   function calculate() {
+    if (runoffResultStatus) runoffResultStatus.hidden = true;
     try {
       const overrides = JSON.parse(extra.value.trim() || "{}");
       if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) throw new TypeError("其他引擎欄位須為 JSON 物件");
@@ -159,7 +185,7 @@ export function calculation(main, db, operation) {
       validateMaximumPct(db, operation, effectiveInput);
       last = operations[operation](db, effectiveInput);
       rampReference?.update(last.input);
-      target.replaceChildren(showResult(last));
+      target.replaceChildren(showResult(last, false), engineeringGuide(db, operation, last));
       exportResult.disabled = false;
     } catch (error) {
       last = undefined;
@@ -176,16 +202,33 @@ export function calculation(main, db, operation) {
     }
     if (maximumControl) updateMaximumPctSelect(maximumControl, db, zoneControl.value, initial.maximumPct);
     extra.value = "";
+    runoffIllustration?.update();
     calculate();
   }, true);
   const useForm = el("form", { class: "card", onsubmit: (event) => { event.preventDefault(); calculate(); } },
     el("h2", {}, "設計輸入"),
     el("div", { class: "form-fields" }, fields.map((field) => field[3])),
     runoffSection,
-    operation === "horizontal" ? pageDiagram("runoff", "超高漸變橫斷面") : null,
+    operation === "runoff" ? el("p", { class: "muted", id: "crossfall-signs" }, crossfallSigns) : null,
     details("其他引擎欄位", el("div", {}, el("p", { class: "muted" }, "依 API 欄名填寫 JSON，可補上實設值或例外條件。相同欄位以本區為準。"), extra)),
     el("div", { class: "tools spaced" }, el("button", { class: "action", type: "submit" }, "計算與檢核"), loadSample));
-  main.replaceChildren(heading(title, group), rampReference?.panel ?? pageDiagram(operation), el("div", { class: "grid" }, useForm,
-    el("section", { class: "card" }, el("div", { class: "card-heading" }, el("h2", {}, "計算結果"), exportResult), target)));
+  if (runoffResultStatus) {
+    useForm.addEventListener("input", () => {
+      runoffResultStatus.hidden = !last;
+    });
+  }
+  const inlineDiagram = runoffIllustration?.panel ??
+    (["horizontal", "vertical"].includes(operation) ? pageDiagram(operation, "幾何簡圖", true) : null);
+  const intro = heading(title, group, pagePurpose(operation));
+  if (operation === "ramp-spacing") intro.append(noseReference());
+  const resultPanel = el("section", { class: "card calculation-results" },
+    el("div", { class: "card-heading" }, el("h2", {}, "計算結果"), exportResult), runoffResultStatus, target);
+  const content = [
+    intro,
+    inlineDiagram ? null : rampReference?.panel ?? pageDiagram(operation),
+    el("div", { class: inlineDiagram ? "grid calculation-grid with-figure" : "grid calculation-grid" },
+      useForm, inlineDiagram, resultPanel),
+  ];
+  main.replaceChildren(...content.filter(Boolean));
   calculate();
 }
