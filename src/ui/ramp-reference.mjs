@@ -13,13 +13,16 @@ const lengths = {
   SD: ["平行車道長度", "雙車道匝道為維持車道平衡所加設的平行車道區段。起訖見所選型式的原圖。"],
 };
 
-export function rampLengths(values) {
+export function rampLengths(values, issues) {
   if (!values.applicableLengthsM) return null;
+  const speedCombinationBlank = issues.some(({ code }) => code === "ramp-point-speed-blank");
   return el("section", { class: "ramp-lengths" }, el("h3", {}, "匝道長度與量測範圍"),
     table(["符號與名稱", "採用長度 (m)", "判讀位置"], Object.entries(values.applicableLengthsM)
       .map(([symbol, value]) => {
         const [label, meaning] = lengths[symbol];
-        return [`${symbol} ${label}`, value == null ? "待確認" : format(value), meaning];
+        const blank = speedCombinationBlank && ["DL", "AL", "BL"].includes(symbol);
+        const displayed = blank ? "速率組合不符合" : value == null ? "待確認" : format(value);
+        return [`${symbol} ${label}`, displayed, meaning];
       })));
 }
 

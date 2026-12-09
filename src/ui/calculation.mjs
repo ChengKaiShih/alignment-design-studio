@@ -1,9 +1,9 @@
-import { operations } from "../batch.mjs?v=1.1.0";
+import { operations } from "../batch.mjs?v=1.3.0-ramp";
 import { validateMaximumPct } from "../maximum-superelevation.mjs";
 import { noseReference, pageDiagram } from "./diagrams.mjs?v=1.3.0";
 import { engineeringGuide, pagePurpose } from "./engineering-guide.mjs";
 import { crossfallSigns, runoffFigure } from "./runoff-figure.mjs";
-import { rampLengths, rampReferencePanel } from "./ramp-reference.mjs?v=1.3.0";
+import { rampLengths, rampReferencePanel } from "./ramp-reference.mjs?v=1.3.0-ramp";
 import { maximumPctLabel, maximumPctSelect, updateMaximumPctSelect } from "./maximum-pct-select.mjs";
 import { config, label } from "./config.mjs?v=1.3.0";
 import { action, details, download, el, format, heading, pill, sourceLinks, table } from "./dom.mjs";
@@ -90,7 +90,7 @@ export function showResult(output, includeSources = true) {
     pill(status),
     metrics.length ? el("div", { class: "kpis" }, metrics.map(([key, value]) => el("div", { class: "kpi" },
       el("span", {}, metricLabels[key] ?? key), el("strong", {}, key === "type" ? ({ crest: "凸型", sag: "凹型", none: "等坡" }[value] ?? format(value)) : format(value))))) : null,
-    rampLengths(values),
+    rampLengths(values, issues),
     control,
     listed?.length ? table(["超高原表", "表列值 (%) 或路拱"],
       listed.map(([key, value]) => [{ eMin: "容許值", eRec: "建議值", eCell: "市區表列值" }[key], format(value)])) : null,

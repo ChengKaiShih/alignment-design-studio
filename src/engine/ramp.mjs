@@ -1,4 +1,4 @@
-import { choice, number, result, ruleValue } from "./result.mjs";
+import { choice, number, result, ruleValue } from "./result.mjs?v=1.3.0-ramp";
 
 export function calculateRampWidth(db, input) {
   const { innerRadiusM, vehicle, lanes, widthM, leftShoulderM, rightShoulderM } = input;
