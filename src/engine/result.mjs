@@ -62,6 +62,9 @@ export function result(db, input) {
     issue(code, message, ...ids) {
       issues.push({ code, status: REVIEW, message, sources: refs(ids) });
     },
+    noncompliance(code, message, ...ids) {
+      issues.push({ code, status: "不符合", message, sources: refs(ids) });
+    },
     check(id, actual, operator, limit, unit, level = "required", ...ids) {
       const compare = { ">=": () => actual >= limit, "<=": () => actual <= limit,
         ">": () => actual > limit, "<": () => actual < limit, "=": () => actual === limit };
@@ -77,7 +80,7 @@ export function result(db, input) {
       return issues.length > 0;
     },
     finish(values) {
-      const status = checks.some((item) => item.status === "不符合") ? "不符合"
+      const status = [...checks, ...issues].some((item) => item.status === "不符合") ? "不符合"
         : issues.length || checks.some((item) => item.status === REVIEW) ? REVIEW
           : checks.some((item) => item.status === "未達建議") ? "未達建議"
             : checks.length ? "符合" : "已計算";

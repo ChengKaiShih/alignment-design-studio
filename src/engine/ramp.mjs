@@ -45,20 +45,31 @@ export function calculateRamp(db, input) {
   const exit = direction === "exit";
   const base = {};
   const sources = {};
+  const speedTable = exit ? "r.dl" : "r.al-bl";
+  const speedFields = exit ? ["DL"] : ["AL", "BL"];
+  const pointSpeedLimit = Math.min(mainSpeed - 20, 80);
+  if (rampPointSpeed > pointSpeedLimit) {
+    out.check("匝道指定點可達速率 V′（本工具採用上限）", rampPointSpeed, "<=", pointSpeedLimit, "km/h");
+  }
   function read(id, keys, ...coordinates) {
     const row = out.lookup(id, ...coordinates);
+    const blankSpeedCombination = id === speedTable && keys.every((key) => row?.[key] === null);
+    if (blankSpeedCombination) {
+      const table = exit ? "4.3.8.1" : "4.3.8.4";
+      out.noncompliance("ramp-point-speed-blank", `表 ${table} 中，主線 ${mainSpeed} km/h、V′ ${rampPointSpeed} km/h 的格位為空白，此速率組合不符合。`, id);
+    }
     for (const key of keys) {
       base[key] = Number.isFinite(row?.[key]) ? row[key] : null;
       sources[key] = id;
-      if (base[key] === null) {
+      if (base[key] === null && !blankSpeedCombination) {
         const raw = row?.[key];
         out.issue(`missing-${key}`, `${key} 在原表為${raw === "—" ? "破折號" : raw === null ? "空格" : "無對應格位"}，適用性待確認。`, id);
       }
     }
   }
 
+  read(speedTable, speedFields, mainSpeed, rampPointSpeed);
   if (exit) {
-    read("r.dl", ["DL"], mainSpeed, rampPointSpeed);
     if (layout === "parallel") read("r.dt-dp", ["DT", "DP"], mainSpeed);
     else read("r.ds", ["DS"], mainSpeed);
     if (setbackM !== undefined || noseSpeed !== undefined) {
@@ -72,7 +83,6 @@ export function calculateRamp(db, input) {
       out.check("隧道出口間距", tunnelSeparationM, ">=", ruleValue(db, "r.tunnel-exit"), "m", "recommended", "r.tunnel-exit");
     }
   } else {
-    read("r.al-bl", ["AL", "BL"], mainSpeed, rampPointSpeed);
     read("r.at-ml", layout === "parallel" || laneCount === 2 ? ["AT", "ML"] : ["ML"], mainSpeed);
   }
   if (laneCount === 2) {

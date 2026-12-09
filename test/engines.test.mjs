@@ -102,8 +102,27 @@ test("ramp distinguishes V′=0, unlisted combinations, and layout", () => {
   assert.deepEqual(calculateRamp(db, { ...base, layout: "direct", rampPointSpeed: 0 }).values.baseLengthsM, { DL: 130, DS: 125 });
   const blank = calculateRamp(db, { ...base, rampPointSpeed: 80 });
   const dash = calculateRamp(db, { ...base, rampPointSpeed: 70 });
-  assert.match(blank.issues[0].message, /空格/);
+  assert.equal(blank.status, "不符合");
+  assert.equal(blank.issues[0].status, "不符合");
+  assert.match(blank.issues[0].message, /表 4\.3\.8\.1.*空白/);
   assert.match(dash.issues[0].message, /破折號/);
+  const validAtLimit = calculateRamp(db, { ...base, rampPointSpeed: 60 });
+  assert.equal(validAtLimit.status, "已計算");
+  assert.equal(validAtLimit.values.baseLengthsM.DL, 80);
+  const unlisted = calculateRamp(db, { ...base, rampPointSpeed: 55 });
+  assert.equal(unlisted.status, "待確認");
+
+  const entry = { ...base, direction: "entry" };
+  const entryBlank = calculateRamp(db, { ...entry, rampPointSpeed: 70 });
+  assert.equal(entryBlank.status, "不符合");
+  assert.equal(entryBlank.issues.length, 1);
+  assert.match(entryBlank.issues[0].message, /表 4\.3\.8\.4.*空白/);
+  const entryDash = calculateRamp(db, { ...entry, rampPointSpeed: 60 });
+  assert.equal(entryDash.status, "待確認");
+  const aboveToolLimit = calculateRamp(db, { ...entry, mainSpeed: 120, rampPointSpeed: 90 });
+  assert.equal(aboveToolLimit.status, "不符合");
+  assert.equal(aboveToolLimit.checks[0].limit, 80);
+  assert.equal(aboveToolLimit.values.baseLengthsM.AL, 240);
 });
 
 test("ramp correction returns confirmed uphill DL, leaves unresolved length decisions pending", () => {
