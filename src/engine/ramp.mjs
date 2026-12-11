@@ -96,26 +96,25 @@ export function calculateRamp(db, input) {
 
   const adjusted = { ...base };
   const correctionCandidates = {};
-  if (gradePct === undefined || Math.abs(gradePct) >= 2) {
-    if (gradePct !== undefined) number("加減速車道帶符號縱坡", gradePct, -100, 100);
+  if (gradePct !== undefined) number("加減速車道帶符號縱坡", gradePct, -100, 100);
+  if (gradePct === undefined || Math.abs(gradePct) > 2) {
     const row = gradePct === undefined ? null : out.lookup("r.grade-factors", gradePct);
-    const keys = exit ? ["DL"] : ["AL", "BL"];
-    for (const key of keys) adjusted[key] = null;
+    const keys = exit ? ["DL"] : ["AL", "BL", "ML"];
     const factor = exit ? row?.DLFactor : row?.[`ALFactor${mainSpeed}`];
-    if (Number.isFinite(factor)) {
-      for (const key of keys) {
-        if (base[key] !== null) correctionCandidates[key] = out.decision("r.grade-factors",
-          { key, baseM: base[key], factor, gradePct }, base[key] * factor);
-      }
+    for (const key of keys) {
+      adjusted[key] = null;
+      if (!Number.isFinite(factor) || base[key] === null) continue;
+      // The listed lengths are in whole metres and the factors in hundredths.
+      const minimumM = base[key] * Math.round(factor * 100) / 100;
+      adjusted[key] = correctionCandidates[key] = out.decision("r.grade-factors",
+        { key, baseM: base[key], factor, gradePct }, minimumM);
+      sources[key] = "r.grade-factors";
     }
-    if (exit && gradePct > 2 && Number.isFinite(factor) && base.DL !== null) {
-      adjusted.DL = correctionCandidates.DL;
-      sources.DL = "r.grade-factors";
-    } else {
-      out.issue("ramp-grade-correction", "縱坡未填、坡度或速率未列，或 ±2%、下坡、AL／BL 修正適用方式待確認。已分列原表基準與候選值。", "r.grade-factors", ...(exit ? ["r.dl"] : ["r.al-bl"]));
+    if (!Number.isFinite(factor)) {
+      const reason = gradePct === undefined ? "未填加減速車道縱坡"
+        : "表 4.3.8.5 未列此縱坡或主線速率的修正係數";
+      out.issue("ramp-grade-correction", `${reason}，修正後最小長度待確認。`, "r.grade-factors", speedTable);
     }
-  } else {
-    number("加減速車道帶符號縱坡", gradePct, -100, 100);
   }
 
   if (rampDesignSpeed !== undefined) {

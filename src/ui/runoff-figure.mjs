@@ -50,7 +50,7 @@ function makeRunoffView() {
       <path class="runoff-axis" d="${axis}"/>
       <path class="runoff-section" d="${section}"/>
       <path class="diagram-guide" d="M80 112L69 78 M367 56L357 21 M69 78L357 21 M65 74L73 82 M353 17L361 25 M173 36L269 17 M259 13L269 17L262 24"/>
-      <text x="181" y="62">漸變長度 Lₑ</text><text x="99" y="27">行車方向</text>
+      <text x="181" y="62">起終點示意範圍</text><text x="99" y="27">行車方向</text>
       <text x="23" y="113">PGL</text><text x="18" y="153">起點 ${slopeText(start)}</text>
       <text x="394" y="29">終點 ${slopeText(end)}</text>
       <text x="18" y="184">0% 基準面</text>

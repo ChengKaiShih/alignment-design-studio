@@ -41,13 +41,26 @@ test("Ls envelope and clothoid A use one spiral and actual Le", () => {
   const answer = calculateHorizontal(db, { ...rural, radius: 250, angleDeg: 35,
     entrySpiralM: 100, exitSpiralM: 80,
     runoff: { edgeOffsetM: 3.5, laneWidthM: 3.5, startCrossfallPct: -2, endCrossfallPct: 8 } });
-  assert.ok(Math.abs(answer.values.runoff.values.minimumM - 59.5) < 1e-10);
+  assert.ok(Math.abs(answer.values.runoff.values.minimumM - 47.6) < 1e-10);
   assert.ok(Math.abs(answer.values.spiralMinimum.lengthM - 62.249240121580534) < 1e-10);
   assert.equal(answer.values.entry.parameterM, Math.sqrt(250 * 100));
   assert.ok(Math.abs(answer.values.geometry.arcM - (250 * 35 * Math.PI / 180 - 90)) < 1e-10);
   const incomplete = calculateHorizontal(db, { ...rural, radius: 250 });
   assert.equal(incomplete.status, "待確認");
   assert.equal(incomplete.values.spiralMinimum.lengthM, null);
+  assert.equal(answer.checks.find(({ id }) => id === "入口緩和曲線建議長度").status, "符合");
+  assert.equal(answer.checks.find(({ id }) => id === "出口緩和曲線建議長度").status, "未達建議");
+
+  const conditions = { ...rural, radius: 1000, runoff: answer.input.runoff };
+  const check = (length) => calculateHorizontal(db, { ...conditions, entrySpiralM: length });
+  assert.equal(check(40).status, "不符合");
+  assert.equal(check(check(100).values.spiralMinimum.lengthM).status, "未達建議");
+  assert.equal(check(check(100).values.spiralRecommended.lengthM).status, "符合");
+  const missing = check(undefined);
+  assert.equal(missing.values.entry, null);
+});
+
+test("spiral matrix returns all speed and radius combinations", () => {
   assert.equal(buildRadiusSpiralMatrix(db, { ...rural, speeds: [80, 90], radiiM: [250, 1000], noRunoff: true }).length, 4);
 });
 
@@ -77,6 +90,16 @@ test("runoff uses two and three second lower bounds and retains Gr source", () =
   assert.ok(Math.abs(answer.values.minimumM - 120 * 2 / 3.6) < 1e-10);
   assert.equal(answer.values.recommendedM, 100);
   assert.ok(answer.trace.some(({ source }) => source?.recordId === "s.gr"));
+
+  const layout = { ...input, speed: 80, crownReversal: false, endCrossfallPct: 6 };
+  const spiral = calculateRunoff(db, layout);
+  assert.equal(spiral.values.deltaE, 0.06);
+  assert.equal(spiral.values.minimumM, 80 * 2 / 3.6);
+  assert.equal(spiral.values.recommendedM, 80 * 3 / 3.6);
+  assert.equal(spiral.values.tangentRunoutSeparate, true);
+  assert.equal(calculateRunoff(db, { ...layout, curveSharePct: 30 }).values.deltaE, 0.08);
+  assert.equal(calculateRunoff(db, { ...layout, startCrossfallPct: 2 }).values.deltaE, 0.04);
+  assert.equal(calculateRunoff(db, { ...layout, endCrossfallPct: undefined }).status, "待確認");
 });
 
 test("vertical absolute minimum overrides K and supports control stations", () => {
@@ -125,20 +148,30 @@ test("ramp distinguishes V′=0, unlisted combinations, and layout", () => {
   assert.equal(aboveToolLimit.values.baseLengthsM.AL, 240);
 });
 
-test("ramp correction returns confirmed uphill DL, leaves unresolved length decisions pending", () => {
+test("ramp correction uses signed table factors and preserves configuration lengths", () => {
   const exit = { direction: "exit", layout: "parallel", mainSpeed: 80, rampPointSpeed: 0 };
-  assert.equal(calculateRamp(db, { ...exit, gradePct: 4 }).values.applicableLengthsM.DL, 110.5);
-  for (const gradePct of [2, -4, 3.5]) {
-    const answer = calculateRamp(db, { ...exit, gradePct });
+  const checkExit = (gradePct) => calculateRamp(db, { ...exit, gradePct });
+  assert.deepEqual(checkExit(4).values.applicableLengthsM, { DL: 110.5, DT: 55, DP: 80 });
+  assert.equal(checkExit(-4).values.applicableLengthsM.DL, 157.3);
+  for (const gradePct of [2, -2]) {
+    const answer = checkExit(gradePct);
+    assert.equal(answer.values.applicableLengthsM.DL, 130);
+    assert.ok(!hasIssue(answer, "ramp-grade-correction"));
+  }
+  for (const gradePct of [undefined, 3.5, -7]) {
+    const answer = checkExit(gradePct);
     assert.equal(answer.values.applicableLengthsM.DL, null);
     assert.ok(hasIssue(answer, "ramp-grade-correction"));
   }
-  const entry = calculateRamp(db, { direction: "entry", layout: "direct", mainSpeed: 80,
-    rampPointSpeed: 40, gradePct: 4, laneCount: 2, decisionSightCase: 4, decisionSightSpeed: 80 });
-  assert.equal(entry.values.baseLengthsM.AT, 70);
-  assert.equal(entry.values.baseLengthsM.SD, 315);
-  assert.equal(entry.values.correctionCandidatesM.AL, 264);
-  assert.equal(entry.values.applicableLengthsM.AL, null);
+  const entry = { ...exit, direction: "entry", rampPointSpeed: 40, gradePct: 4 };
+  assert.deepEqual(calculateRamp(db, entry).values.applicableLengthsM, { AL: 264, BL: 72, AT: 70, ML: 160 });
+  assert.deepEqual(calculateRamp(db, { ...entry, mainSpeed: 120, rampPointSpeed: 0, gradePct: -6 })
+    .values.applicableLengthsM, { AL: 336, BL: 189, AT: 95, ML: 99 });
+  assert.deepEqual(calculateRamp(db, { ...entry, mainSpeed: 110 }).values.applicableLengthsM,
+    { AL: null, BL: null, AT: 90, ML: null });
+  const dash = calculateRamp(db, { ...entry, mainSpeed: 60 });
+  assert.equal(dash.values.applicableLengthsM.BL, null);
+  assert.ok(hasIssue(dash, "missing-BL"));
 });
 
 test("ramp width uses inner radius and distinguishes lane and total", () => {

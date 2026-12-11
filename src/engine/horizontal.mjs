@@ -1,7 +1,7 @@
 import { choice, number, result, ruleValue } from "./result.mjs";
-import { calculateRunoff, ZONES } from "./superelevation.mjs";
+import { calculateRunoff, ZONES } from "./superelevation.mjs?v=1.3.1";
 
-export function calculateHorizontal(db, input) {
+export function calculateHorizontal(db, input, { useSpiralRunoff = true } = {}) {
   const { speed, radius, maximumPct, zone, angleDeg, entrySpiralM,
     exitSpiralM, runoff, noRunoff, terrainConstraint, curveKind = "simple",
     roadGrade, adjacentRadiusM, circularSegmentsM, actualLengthM } = input;
@@ -62,7 +62,8 @@ export function calculateHorizontal(db, input) {
     mayOmit = roadGrade === undefined ? null : false;
     if (roadGrade === undefined) out.issue("reverse-grade", "反向曲線需確認公路等級，第一、二級路應設緩和曲線。", "h.reverse-placement");
   }
-  const runoffResult = runoff ? calculateRunoff(db, { ...runoff, speed }) : null;
+  const withSpiral = useSpiralRunoff && curveKind === "simple" && !(entrySpiralM === 0 && exitSpiralM === 0);
+  const runoffResult = runoff ? calculateRunoff(db, { ...runoff, speed }, { withSpiral }) : null;
   const runoffMin = noRunoff ? 0 : runoffResult?.values.minimumM;
   const runoffRec = noRunoff ? 0 : runoffResult?.values.recommendedM;
   if (mayOmit !== true && runoffMin == null) {
@@ -89,7 +90,12 @@ export function calculateHorizontal(db, input) {
   function providedSpiral(label, length) {
     if (length === undefined) return null;
     number(label, length, 0);
-    if (length > 0) out.check(label, length, ">=", spiralMinimum.lengthM, "m", "required", "h.ls");
+    if (length > 0) {
+      out.check(label, length, ">=", spiralMinimum.lengthM, "m", "required", "h.ls");
+      if (useSpiralRunoff && Number.isFinite(spiralRecommended.lengthM)) {
+        out.check(`${label}建議長度`, length, ">=", spiralRecommended.lengthM, "m", "recommended", "h.ls");
+      }
+    }
     else if (mayOmit === false) out.check(label, length, ">", 0, "m", "required", "h.spiral-radius-waiver", "h.spiral-low-speed-waiver");
     else if (mayOmit === null) out.issue("spiral-waiver-review", "未設緩和曲線，免設條件待確認。", "h.spiral-radius-waiver", "h.spiral-low-speed-waiver");
     return { lengthM: length, parameterM: out.geometry("A = sqrt(R*Ls)", "m", { radius, length }, Math.sqrt(radius * length)) };
@@ -138,5 +144,6 @@ export function buildRadiusSpiralMatrix(db, { radiiM, speeds, ...options }) {
   if (!Array.isArray(radiiM) || !radiiM.length || !Array.isArray(speeds) || !speeds.length) {
     throw new TypeError("矩陣需要非空的半徑及速度陣列");
   }
-  return speeds.flatMap((speed) => radiiM.map((radius) => calculateHorizontal(db, { ...options, speed, radius })));
+  return speeds.flatMap((speed) => radiiM.map((radius) =>
+    calculateHorizontal(db, { ...options, speed, radius }, { useSpiralRunoff: false })));
 }

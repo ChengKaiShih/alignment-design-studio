@@ -113,21 +113,32 @@ export function calculateSuperelevation(db, input) {
     exemption, adoptedRnM: adoptedRn ?? null, rnFromCrownM: rnFromCrown });
 }
 
-export function calculateRunoff(db, input) {
+export function calculateRunoff(db, input, { withSpiral = true } = {}) {
   const { speed, edgeOffsetM, laneWidthM, startCrossfallPct, endCrossfallPct,
     crownReversal = false, availableM, curveSharePct } = input;
-  number("設計速率", speed, Number.MIN_VALUE);
-  number("縱坡基線至最外側車道邊線寬度", edgeOffsetM, 0);
-  number("車道寬", laneWidthM, Number.MIN_VALUE);
-  number("起點橫坡", startCrossfallPct, -100, 100);
-  number("終點橫坡", endCrossfallPct, -100, 100);
+  const fields = [
+    ["設計速率", speed, Number.MIN_VALUE],
+    ["縱坡基線至最外側車道邊線寬度", edgeOffsetM, 0],
+    ["車道寬", laneWidthM, Number.MIN_VALUE],
+    ["起點橫坡", startCrossfallPct, -100, 100],
+    ["終點橫坡", endCrossfallPct, -100, 100],
+  ];
+  for (const [name, value, min, max] of fields) {
+    if (value !== undefined) number(name, value, min, max);
+  }
   if (typeof crownReversal !== "boolean") throw new TypeError("crownReversal 必須為布林值");
   const out = result(db, input);
-  const gr = out.lookup("s.gr", speed);
-  const deltaE = Math.abs(decimalDifference(endCrossfallPct, startCrossfallPct)) / 100;
+  const missing = fields.filter(([, value]) => value === undefined).map(([name]) => name);
+  const gr = speed === undefined ? null : out.lookup("s.gr", speed);
+  const tangentRunoutSeparate = withSpiral && curveSharePct === undefined && !crownReversal
+    && startCrossfallPct * endCrossfallPct < 0;
+  const runoffStartPct = tangentRunoutSeparate ? 0 : startCrossfallPct;
+  const deltaE = missing.length ? null : Math.abs(decimalDifference(endCrossfallPct, runoffStartPct)) / 100;
   let minimum = null;
   let recommended = null;
-  if (!gr) {
+  if (missing.length) {
+    out.issue("runoff-input-missing", `缺少${missing.join("、")}，超高漸變長度待確認。`, "s.le");
+  } else if (!gr) {
     out.issue("runoff-speed-unlisted", "無表列最大超高漸變率。", "s.gr");
   } else if (deltaE === 0) {
     minimum = recommended = 0;
@@ -153,5 +164,7 @@ export function calculateRunoff(db, input) {
     out.check("curve-share-rec-min", curveSharePct, ">=", 20, "%", "recommended", "s.runoff-location");
     out.check("curve-share-rec-max", curveSharePct, "<=", 40, "%", "recommended", "s.runoff-location");
   }
-  return out.finish({ minimumM: minimum, recommendedM: recommended, deltaE });
+  const values = { minimumM: minimum, recommendedM: recommended, deltaE };
+  if (tangentRunoutSeparate) values.tangentRunoutSeparate = true;
+  return out.finish(values);
 }

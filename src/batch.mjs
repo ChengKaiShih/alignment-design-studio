@@ -1,4 +1,4 @@
-import * as engine from "./engine/index.mjs?v=1.3.0-ramp";
+import * as engine from "./engine/index.mjs?v=1.3.1";
 import { validateMaximumPct } from "./maximum-superelevation.mjs";
 
 export const operations = Object.freeze({

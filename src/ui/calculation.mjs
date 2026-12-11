@@ -1,9 +1,9 @@
-import { operations } from "../batch.mjs?v=1.3.0-ramp";
+import { operations } from "../batch.mjs?v=1.3.1";
 import { validateMaximumPct } from "../maximum-superelevation.mjs";
 import { noseReference, pageDiagram } from "./diagrams.mjs?v=1.3.0";
-import { engineeringGuide, pagePurpose } from "./engineering-guide.mjs";
-import { crossfallSigns, runoffFigure } from "./runoff-figure.mjs";
-import { rampLengths, rampReferencePanel } from "./ramp-reference.mjs?v=1.3.0-ramp";
+import { engineeringGuide, pagePurpose } from "./engineering-guide.mjs?v=1.3.1";
+import { crossfallSigns, runoffFigure } from "./runoff-figure.mjs?v=1.3.1";
+import { rampLengths, rampReferencePanel } from "./ramp-reference.mjs?v=1.3.1";
 import { maximumPctLabel, maximumPctSelect, updateMaximumPctSelect } from "./maximum-pct-select.mjs";
 import { config, label } from "./config.mjs?v=1.3.0";
 import { action, details, download, el, format, heading, pill, sourceLinks, table } from "./dom.mjs";
@@ -52,6 +52,31 @@ function intersperseLinks(links) {
   return links.flatMap((link, index) => index ? [", ", link] : [link]);
 }
 
+function spiralLengthChecks({ values, checks }) {
+  if (!values.spiralMinimum) return null;
+  const rows = [["入口緩和曲線", values.entry], ["出口緩和曲線", values.exit]].map(([name, actual]) => {
+    const minimum = checks.find(({ id }) => id === name);
+    const recommended = checks.find(({ id }) => id === `${name}建議長度`);
+    let verdict = minimum?.status ?? "待確認";
+    if (minimum?.status === "符合" && actual?.lengthM > 0) {
+      verdict = recommended?.status === "符合" ? "達建議值"
+        : recommended ? "符合容許值，未達建議值" : "符合容許值，建議長度待確認";
+    } else if (actual?.lengthM === 0 && values.mayOmit === true) {
+      verdict = "依免設條件可免設";
+    }
+    return [name, format(actual?.lengthM), verdict];
+  });
+  const controlling = [[values.spiralMinimum, values.runoff?.values.minimumM],
+    [values.spiralRecommended, values.runoff?.values.recommendedM]].map(([spiral, runoffM]) => {
+    if (spiral.lengthM == null) return "待確認";
+    if (!runoffM || spiral.comfortM > runoffM) return "舒適性";
+    return spiral.comfortM === runoffM ? "舒適性及超高漸變" : "超高漸變";
+  });
+  return el("section", {}, el("h3", {}, "實設緩和曲線長度檢核"),
+    table(["區段", "實設長度 (m)", "檢核結果"], rows),
+    el("p", { class: "muted" }, `控制條件　容許最短長度：${controlling[0]}；建議長度：${controlling[1]}。`));
+}
+
 export function showResult(output, includeSources = true) {
   if (Array.isArray(output)) return table(["設計速率 (km/h)", "R (m)", "最小 Ls (m)", "最小 A (m)", "建議 Ls (m)", "建議 A (m)", "狀態"], output.map((row) => [
     row.input.speed, row.input.radius, format(row.values.spiralMinimum.lengthM), format(row.values.spiralMinimum.parameterM),
@@ -65,7 +90,7 @@ export function showResult(output, includeSources = true) {
     recommendedM: "建議漸變長度 Lₑ (m)",
     deltaE: "橫坡變化量 Δe（比值）",
   };
-  if (values.spiralMinimum) metrics.splice(1, 0, ["容許 Ls (m)", values.spiralMinimum.lengthM], ["對應 A (m)", values.spiralMinimum.parameterM], ["建議 Ls (m)", values.spiralRecommended.lengthM]);
+  if (values.spiralMinimum) metrics.splice(1, 0, ["容許最短緩和曲線長度 Ls (m)", values.spiralMinimum.lengthM], ["對應 A (m)", values.spiralMinimum.parameterM], ["建議緩和曲線長度 Ls (m)", values.spiralRecommended.lengthM]);
   if (values.curve) metrics.unshift(["控制最短豎曲線長度 Lᵥ (m)", values.curve.minimumM],
     ["容許 K (m／百分點)", values.curve.kMin], ["建議 K (m／百分點)", values.curve.kRec]);
   for (const [key, value] of Object.entries(values.formulaCandidate ?? {})) {
@@ -91,6 +116,9 @@ export function showResult(output, includeSources = true) {
     metrics.length ? el("div", { class: "kpis" }, metrics.map(([key, value]) => el("div", { class: "kpi" },
       el("span", {}, metricLabels[key] ?? key), el("strong", {}, key === "type" ? ({ crest: "凸型", sag: "凹型", none: "等坡" }[value] ?? format(value)) : format(value))))) : null,
     rampLengths(values, issues),
+    spiralLengthChecks(output),
+    (values.tangentRunoutSeparate || values.runoff?.values.tangentRunoutSeparate) ? el("p", { class: "muted" },
+      "緩和曲線的漸變長度以 0% 至全超高計算。相鄰直線的路拱消除段另行佈設，並確認正常路拱至反向路拱區間的超高漸變率。") : null,
     control,
     listed?.length ? table(["超高原表", "表列值 (%) 或路拱"],
       listed.map(([key, value]) => [{ eMin: "容許值", eRec: "建議值", eCell: "市區表列值" }[key], format(value)])) : null,
